@@ -28,7 +28,7 @@ window {
     border-bottom: 2px solid @red;
 }
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-family: "DaddyTimeMono Nerd Font", monospace;
     font-size: 11px;
     font-weight: bold;
 }
