@@ -24,7 +24,7 @@
     margin: 2px;
     padding: 10px;
     border-radius: 0;
-    background-color: alpha(@base, 0.95);
+    background-color: #000000; /* pure black, opaque so the red frame gradient behind it doesn't tint it */
     border: none;
 }
 
