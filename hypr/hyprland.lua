@@ -50,8 +50,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("~/.config/hypr/scripts/net-notify.sh") -- mako notification when the internet drops
 	hl.exec_cmd("/usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1") -- password prompts for pkexec (pacmangr-gui)
 	hl.exec_cmd("~/.config/nwg-dock-hyprland/launch.sh")
-	--hl.exec_cmd("exec hyprpaper")
-	hl.exec_cmd("mpvpaper -p -o 'no-audio loop hwdec=auto' '*' ~/.config/hypr/wallpapers/rog_mech_live.mp4")
+	hl.exec_cmd("exec hyprpaper")
+	--hl.exec_cmd("mpvpaper -p -o 'no-audio loop hwdec=auto' '*' ~/.config/hypr/wallpapers/rog_mech_live.mp4")
 	--hl.exec_cmd("sleep 2 && exec hyprflow restore")
 	hl.exec_cmd("openrgb -p rog-mech")
 end)
@@ -237,7 +237,9 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 -- close ALL windows on every workspace
 hl.bind(
 	mainMod .. " + SHIFT + Q",
-	hl.dsp.exec_cmd([[hyprctl clients -j | jq -r '.[].address' | xargs -I{} hyprctl dispatch 'hl.dsp.window.close({ window = "address:{}" })']])
+	hl.dsp.exec_cmd(
+		[[hyprctl clients -j | jq -r '.[].address' | xargs -I{} hyprctl dispatch 'hl.dsp.window.close({ window = "address:{}" })']]
+	)
 )
 
 -- Move focus with mainMod + arrow keys

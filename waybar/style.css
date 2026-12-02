@@ -1,8 +1,9 @@
 /* ROG Mech — angled tabs hanging from the top edge, ROG red accents */
 @import "colors.css";
 
-/* tab fill: dark enough to read text over the bar texture */
-@define-color tab alpha(@crust, 0.88);
+/* tab fill: a very dark grey (surface0) rather than black, still dark enough to
+   read text over the bar texture */
+@define-color tab alpha(@surface0, 0.92);
 
 * {
     font-family: "DaddyTimeMono Nerd Font", monospace;
@@ -11,13 +12,9 @@
     min-height: 0;
 }
 
-/* bar-bg.png: a band of the "flowing red" dot-wave art, mirrored into a seamless
-   1920px strip and 50% opaque so the wallpaper shows through */
+/* no bar background: the tabs float over the wallpaper */
 window#waybar {
     background-color: transparent;
-    background-image: url("bar-bg.png");
-    background-size: cover;
-    background-position: center;
     color: @text;
 }
 
