@@ -6,12 +6,9 @@
 @define-color tab alpha(@surface0, 0.92);
 
 * {
-    font-family: "DaddyTimeMono Nerd Font", monospace;
+    font-family: "GeistMono Nerd Font", monospace;
     font-size: 9px;
     font-weight: bold;
-    /* DaddyTimeMono has one weight, so bold is already synthetic and can't go
-       heavier; a half-pixel copy of the text in its own colour thickens it a touch */
-    text-shadow: 0.5px 0 0 currentColor;
     min-height: 0;
 }
 

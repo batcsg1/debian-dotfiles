@@ -1,7 +1,7 @@
 {
     "workbench.colorTheme": "ROG Mech",
-    "editor.fontFamily": "'DaddyTimeMono Nerd Font Mono', monospace",
-    "terminal.integrated.fontFamily": "'DaddyTimeMono Nerd Font Mono'",
+    "editor.fontFamily": "'GeistMono Nerd Font Mono', monospace",
+    "terminal.integrated.fontFamily": "'GeistMono Nerd Font Mono'",
     "git.autofetch": true,
     "claudeCode.preferredLocation": "panel",
     "explorer.fileNesting.patterns": {
@@ -21,9 +21,9 @@
     "remote.SSH.serverArgs": [
         "--max-old-space-size=512"
     ],
-    "editor.codeLensFontFamily": "'DaddyTimeMono Nerd Font Mono', monospace",
-    "editor.inlayHints.fontFamily": "'DaddyTimeMono Nerd Font Mono', monospace",
-    "chat.editor.fontFamily": "'DaddyTimeMono Nerd Font Mono', monospace",
-    "chat.fontFamily": "'DaddyTimeMono Nerd Font Mono', monospace",
+    "editor.codeLensFontFamily": "'GeistMono Nerd Font Mono', monospace",
+    "editor.inlayHints.fontFamily": "'GeistMono Nerd Font Mono', monospace",
+    "chat.editor.fontFamily": "'GeistMono Nerd Font Mono', monospace",
+    "chat.fontFamily": "'GeistMono Nerd Font Mono', monospace",
     "terminal.integrated.stickyScroll.enabled": false
 }
