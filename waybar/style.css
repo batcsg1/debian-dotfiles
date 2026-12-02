@@ -19,9 +19,6 @@ window#waybar {
     background-size: cover;
     background-position: center;
     color: @text;
-    border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg,
-        transparent, @red_deep 20%, @red 50%, @red_deep 80%, transparent) 1;
 }
 
 tooltip {
