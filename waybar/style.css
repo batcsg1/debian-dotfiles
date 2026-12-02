@@ -1,10 +1,18 @@
-/* ROG Mech — gunmetal pills on a dark mesh, ROG red underglow */
+/* ROG Mech — see-through pills outlined like the window borders, ROG red underglow */
 @import "colors.css";
 
+/* a red glow that breathes around the clock pill and the active workspace */
 @keyframes red-pulse {
-    0%   { border-bottom-color: @red_deep; box-shadow: 0 2px 4px alpha(@red, 0.15); }
-    50%  { border-bottom-color: @red;      box-shadow: 0 2px 8px alpha(@red, 0.55); }
-    100% { border-bottom-color: @red_deep; box-shadow: 0 2px 4px alpha(@red, 0.15); }
+    0%   { box-shadow: 0 0 2px alpha(@red, 0.15); }
+    50%  { box-shadow: 0 0 6px alpha(@red, 0.55); }
+    100% { box-shadow: 0 0 2px alpha(@red, 0.15); }
+}
+
+/* the same, keeping the active workspace's red bottom stripe */
+@keyframes red-pulse-line {
+    0%   { box-shadow: inset 0 -2px 0 @red, 0 0 2px alpha(@red, 0.15); }
+    50%  { box-shadow: inset 0 -2px 0 @red, 0 0 6px alpha(@red, 0.55); }
+    100% { box-shadow: inset 0 -2px 0 @red, 0 0 2px alpha(@red, 0.15); }
 }
 
 * {
@@ -55,26 +63,51 @@ tooltip label {
 #network,
 #cpu,
 #battery {
-    background-color: alpha(@surface0, 0.85);
     color: @subtext;
-    border-radius: 0;
-    border-bottom: 2px solid @surface2;
     padding: 1px 10px;
     margin: 3px 2px;
 }
+
+/* every pill is see-through with a hairline outline in the same red/chrome
+   gradient as the Hyprland window borders (hypr/hyprland.lua, 45deg). Groups
+   (#cpuload, #distro, #time) carry the outline for their modules, so the CPU and
+   temperature halves don't get one each. */
+#custom-kernel,
+#custom-cava,
+#mpris,
+#workspaces button,
+#custom-uptime,
+#custom-notifications,
+#custom-netspeed,
+#memory,
+#custom-vram,
+#disk,
+#wireplumber,
+#bluetooth,
+#network,
+#battery,
+#cpuload,
+#distro,
+#time {
+    background-color: transparent;
+    border: 1px solid @red;
+    border-image: linear-gradient(45deg, @red, @red_deep, @chrome, @red_deep, @red) 1;
+    border-radius: 0;
+}
+
+/* status lines (load levels, accents) are an inner stripe along the bottom edge,
+   since the gradient outline takes all four borders */
 
 /* icons are tinted per pill via <span> in config.jsonc */
 
 /* CPU usage + temperature read as one pill like VRAM: the group carries the
    background, and each half keeps its own load line underneath */
 #cpuload {
-    background-color: alpha(@surface0, 0.85);
     margin: 3px 2px;
 }
 
 #cpuload #cpu,
 #cpuload #temperature {
-    background-color: transparent;
     margin: 0;
 }
 
@@ -88,8 +121,6 @@ tooltip label {
 
 /* ROG logo + distro read as one pill: the group carries the pill styling */
 #distro {
-    background-color: alpha(@red_bg, 0.9);
-    border-bottom: 2px solid @red;
     margin: 3px 2px;
 }
 
@@ -113,8 +144,6 @@ tooltip label {
 /* clock + weather read as one pill: the group carries the pill styling */
 #time {
     margin: 3px 6px;
-    background-color: alpha(@surface1, 0.9);
-    border-bottom: 2px solid @surface2;
     animation: red-pulse 4s ease-in-out infinite;
 }
 
@@ -134,20 +163,18 @@ tooltip label {
 #custom-clockformat {
     font-size: 8px;
     color: @steel;
-    background-color: @surface0;
-    border-bottom: 1px solid @surface2;
+    border: 1px solid alpha(@steel, 0.5);
     padding: 0 4px;
     margin: 3px 0 3px 6px;
 }
 
 #custom-clockformat.h24 {
     color: @red;
-    background-color: alpha(@red_bg, 0.9);
-    border-bottom-color: @red;
+    border-color: @red;
 }
 
 #custom-clockformat:hover {
-    border-bottom-color: @red_mid;
+    border-color: @red_mid;
 }
 
 #custom-weather {
@@ -156,7 +183,7 @@ tooltip label {
 
 #custom-netspeed {
     color: @volt;
-    border-bottom-color: @volt_dim;
+    box-shadow: inset 0 -2px 0 @volt_dim;
 }
 
 /* ── states ────────────────────────────────────────────────────── */
@@ -169,7 +196,7 @@ tooltip label {
 #custom-vram.low,
 #disk.low,
 #wireplumber.low {
-    border-bottom-color: @green;
+    box-shadow: inset 0 -2px 0 @green;
 }
 
 #temperature.warning,
@@ -178,7 +205,7 @@ tooltip label {
 #custom-vram.medium,
 #disk.medium,
 #wireplumber.medium {
-    border-bottom-color: @yellow;
+    box-shadow: inset 0 -2px 0 @yellow;
 }
 
 #cpu.high,
@@ -186,19 +213,18 @@ tooltip label {
 #custom-vram.high,
 #disk.high,
 #wireplumber.high {
-    border-bottom-color: @red;
+    box-shadow: inset 0 -2px 0 @red;
 }
 
 #temperature.critical,
 #battery.critical:not(.charging) {
     color: @crust;
     background-color: @red;
-    border-bottom-color: @red_hi;
 }
 
 #battery.warning:not(.charging) {
     color: @amber;
-    border-bottom-color: @amber;
+    box-shadow: inset 0 -2px 0 @amber;
 }
 
 #wireplumber.muted,
@@ -206,8 +232,6 @@ tooltip label {
 #bluetooth.disabled,
 #network.disconnected {
     color: @overlay;
-    background-color: alpha(@surface0, 0.4);
-    border-bottom-color: transparent;
 }
 
 /* ── workspaces ────────────────────────────────────────────────── */
@@ -220,42 +244,34 @@ tooltip label {
 #workspaces button {
     padding: 1px 7px;
     min-width: 0;
-    border-top: none;
-    border-left: none;
-    border-right: none;
     box-shadow: none;
     transition: all 0.2s ease;
 }
 
 #workspaces button.empty {
     color: @overlay;
-    border-bottom-color: transparent;
 }
 
 #workspaces button.active {
     color: @chrome;
-    background-color: alpha(@red_bg, 0.95);
-    border-bottom-color: @red;
-    animation: red-pulse 4s ease-in-out infinite;
+    animation: red-pulse-line 4s ease-in-out infinite;
 }
 
 #workspaces button.urgent {
     color: @crust;
     background-color: @volt;
-    border-bottom-color: @chrome;
 }
 
 #workspaces button:hover {
     color: @red_hi;
-    background-color: alpha(@surface1, 0.95);
-    border-bottom-color: @red_hi;
+    background-color: alpha(@red_bg, 0.5);
 }
 
 /* notification bell: red with a count when there's something unread, dimmed
    with a crossed-out bell when Do Not Disturb is on */
 #custom-notifications.unread {
     color: @red;
-    border-bottom-color: @red;
+    box-shadow: inset 0 -2px 0 @red;
 }
 
 #custom-notifications.dnd {
@@ -264,10 +280,10 @@ tooltip label {
 
 /* now playing: red line while playing, dimmed when paused */
 #mpris {
-    border-bottom-color: @red;
+    box-shadow: inset 0 -2px 0 @red;
 }
 
 #mpris.paused {
     color: @overlay;
-    border-bottom-color: @surface2;
+    box-shadow: none;
 }
