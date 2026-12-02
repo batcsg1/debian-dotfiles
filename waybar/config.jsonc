@@ -4,15 +4,26 @@
     "layer": "top",
     "position": "top",
     "height": 26,
-    "spacing": 4,
+    "spacing": 0,
 
-    "modules-left": ["hyprland/workspaces", "group/distro", "custom/kernel", "custom/cava", "mpris"],
-    "modules-center": ["group/time"],
-    "modules-right": [
-        "group/cpuload", "memory", "custom/vram", "disk",
-        "wireplumber", "bluetooth", "network", "custom/netspeed",
-        "custom/uptime", "battery", "custom/notifications"
-    ],
+    // tabs hanging from the top edge (style.css): a red logo tab and a dark tab on
+    // the left, date | red time | weather in the centre, one long dark tab on the right
+    "modules-left": ["group/distro", "group/left"],
+    "modules-center": ["custom/date", "group/time", "custom/weather"],
+    "modules-right": ["group/right"],
+
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": ["hyprland/workspaces", "custom/kernel", "custom/cava", "mpris"]
+    },
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": [
+            "group/cpuload", "memory", "custom/vram", "disk",
+            "wireplumber", "bluetooth", "network", "custom/netspeed",
+            "custom/uptime", "battery", "custom/notifications"
+        ]
+    },
 
     "group/distro": {
         "orientation": "horizontal",
@@ -20,7 +31,7 @@
     },
 
     "image#rog": {
-        "exec": "echo ~/.config/waybar/rog.svg",
+        "exec": "echo ~/.config/waybar/rog-dark.svg",
         "size": 17,
         "tooltip": false
     },
@@ -55,7 +66,7 @@
 
     "group/time": {
         "orientation": "horizontal",
-        "modules": ["custom/clockformat", "custom/clock", "custom/weather"]
+        "modules": ["custom/clockformat", "custom/clock"]
     },
 
     "custom/clockformat": {
@@ -63,6 +74,12 @@
         "on-click": "~/.config/waybar/scripts/clock-format.sh toggle",
         "exec-on-event": false,
         "signal": 8,
+        "return-type": "json",
+        "tooltip": true
+    },
+    "custom/date": {
+        "exec": "exec ~/.config/waybar/scripts/clock.py date",
+        "on-click": "~/.config/waybar/scripts/calendar-popup.py",
         "return-type": "json",
         "tooltip": true
     },
@@ -77,7 +94,7 @@
         "on-click": "~/.config/waybar/scripts/calendar-popup.py",
         "exec": "exec ~/.config/waybar/scripts/weather.sh",
         "return-type": "json",
-        "format": "<span color='#555c68'> | </span><span color='#8794a6'>󰔏</span> {}"
+        "format": "<span color='#8794a6'>󰔏</span> {}"
     },
 
     "group/cpuload": {

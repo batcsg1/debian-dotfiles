@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Waybar clock that follows the 12h/24h switch (clock-format.sh), printing one
-# JSON line per second. Waybar's own clock can only change format when it is
-# clicked itself, and that click opens the calendar popup.
+# JSON line per second: the time, or with "date" the date tab next to it.
+# Waybar's own clock can only change format when it is clicked itself, and that
+# click opens the calendar popup.
 import calendar
 import datetime
 import json
@@ -34,13 +35,19 @@ def tooltip(now):
     return "<tt>" + "\n".join(lines) + "</tt>"
 
 
+# "date" prints the date tab (day, date, timezone); anything else the time tab
+PART = sys.argv[1] if len(sys.argv) > 1 else "time"
+
 while True:
     now = datetime.datetime.now().astimezone()
-    clock = now.strftime("%H:%M:%S" if hour_format() == "24" else "%I:%M:%S %p")
-    # Nerd Font icons: clock, globe, calendar-month, calendar
-    text = (f"<span color='#ff2233'>\U000f0954</span> {clock}{SEP}"
-            f"<span color='#8794a6'></span> {now:%z}{SEP}"
-            f"<span color='#8794a6'>\U000f0e17</span> {now:%a * %b}{SEP}"
-            f"<span color='#8794a6'></span> {now:%Y-%m-%d}")
+    if PART == "date":
+        # Nerd Font icons: calendar-month, calendar, globe
+        text = (f"<span color='#8794a6'>\U000f0e17</span> {now:%a * %b}{SEP}"
+                f"<span color='#8794a6'>\uf073</span> {now:%Y-%m-%d}{SEP}"
+                f"<span color='#8794a6'>\uef4b</span> {now:%z}")
+    else:
+        # the time sits on the red tab, so its clock icon is drawn dark (crust)
+        clock = now.strftime("%H:%M:%S" if hour_format() == "24" else "%I:%M:%S %p")
+        text = f"<span color='#06090d'>\U000f0954</span> {clock}"
     print(json.dumps({"text": text, "tooltip": tooltip(now)}), flush=True)
     time.sleep(1 - (time.time() % 1))  # tick on the second

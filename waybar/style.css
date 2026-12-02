@@ -1,19 +1,8 @@
-/* ROG Mech — see-through pills outlined like the window borders, ROG red underglow */
+/* ROG Mech — angled tabs hanging from the top edge, ROG red accents */
 @import "colors.css";
 
-/* a red glow that breathes around the clock pill and the active workspace */
-@keyframes red-pulse {
-    0%   { box-shadow: 0 0 2px alpha(@red, 0.15); }
-    50%  { box-shadow: 0 0 6px alpha(@red, 0.55); }
-    100% { box-shadow: 0 0 2px alpha(@red, 0.15); }
-}
-
-/* the same, keeping the active workspace's red bottom stripe */
-@keyframes red-pulse-line {
-    0%   { box-shadow: inset 0 -2px 0 @red, 0 0 2px alpha(@red, 0.15); }
-    50%  { box-shadow: inset 0 -2px 0 @red, 0 0 6px alpha(@red, 0.55); }
-    100% { box-shadow: inset 0 -2px 0 @red, 0 0 2px alpha(@red, 0.15); }
-}
+/* tab fill: dark enough to read text over the bar texture */
+@define-color tab alpha(@crust, 0.88);
 
 * {
     font-family: "DaddyTimeMono Nerd Font", monospace;
@@ -45,8 +34,59 @@ tooltip label {
     color: @text;
 }
 
-/* ── pills ─────────────────────────────────────────────────────── */
+/* ── tabs ──────────────────────────────────────────────────────── */
 
+/* GTK can't clip shapes, so each tab's angled bottom corners are drawn by its
+   background: a 45deg gradient that is transparent for the first 7px leaves a
+   triangle uncovered in that corner. Tabs touch (spacing 0 in config.jsonc):
+     left:   [ red logo  \][ workspaces · kernel · cava · now playing  \]
+     centre:          [/ date ][/ red time \][ weather \]
+     right:                    [/ stats ... ]                            */
+
+#distro,
+#left,
+#custom-date,
+#time,
+#custom-weather,
+#right {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* bottom-right corner cut: tabs whose right end is open */
+#distro {
+    background-image: linear-gradient(-45deg, transparent 7px, @red 7px);
+    padding: 0 16px 0 10px;
+}
+
+#left,
+#custom-weather {
+    background-image: linear-gradient(-45deg, transparent 7px, @tab 7px);
+    padding: 0 16px 0 6px;
+}
+
+/* bottom-left corner cut */
+#custom-date,
+#right {
+    background-image: linear-gradient(45deg, transparent 7px, @tab 7px);
+    padding: 0 6px 0 16px;
+}
+
+/* both corners cut: one gradient per half */
+#time {
+    background-image:
+        linear-gradient(45deg, transparent 7px, @red 7px),
+        linear-gradient(-45deg, transparent 7px, @red 7px);
+    background-size: 51% 100%, 51% 100%;
+    background-position: left, right;
+    padding: 0 16px;
+}
+
+/* modules inside a tab: no boxes of their own, just room between them.
+   Status lines (load levels, accents) are a stripe along their bottom edge. */
 #custom-kernel,
 #custom-cava,
 #mpris,
@@ -64,122 +104,85 @@ tooltip label {
 #cpu,
 #battery {
     color: @subtext;
-    padding: 1px 10px;
-    margin: 3px 2px;
-}
-
-/* every pill has a faint dark tint (enough to read the text over the bar
-   texture) and a hairline outline in the same red/chrome
-   gradient as the Hyprland window borders (hypr/hyprland.lua, 45deg). Groups
-   (#cpuload, #distro, #time) carry the outline for their modules, so the CPU and
-   temperature halves don't get one each. */
-#custom-kernel,
-#custom-cava,
-#mpris,
-#workspaces button,
-#custom-uptime,
-#custom-notifications,
-#custom-netspeed,
-#memory,
-#custom-vram,
-#disk,
-#wireplumber,
-#bluetooth,
-#network,
-#battery,
-#cpuload,
-#distro,
-#time {
-    background-color: alpha(@crust, 0.55);
-    border: 1px solid @red;
-    border-image: linear-gradient(45deg, @red, @red_deep, @chrome, @red_deep, @red) 1;
+    background: none;
+    border: none;
     border-radius: 0;
+    padding: 0 7px;
+    margin: 0;
 }
 
-/* status lines (load levels, accents) are an inner stripe along the bottom edge,
-   since the gradient outline takes all four borders */
+/* icons are tinted per module via <span> in config.jsonc */
 
-/* icons are tinted per pill via <span> in config.jsonc */
-
-/* CPU usage + temperature read as one pill like VRAM: the group carries the
-   background, and each half keeps its own load line underneath */
+/* CPU usage + temperature read as one item like VRAM, each half with its own
+   load line */
 #cpuload {
-    margin: 3px 2px;
-}
-
-#cpuload #cpu,
-#cpuload #temperature {
     margin: 0;
 }
 
 #cpuload #cpu {
-    padding: 1px 4px 1px 10px;
+    padding: 0 3px 0 7px;
 }
 
 #cpuload #temperature {
-    padding: 1px 10px 1px 4px;
+    padding: 0 7px 0 3px;
 }
 
-/* ROG logo + distro read as one pill: the group carries the pill styling */
-#distro {
-    margin: 3px 2px;
-}
+/* ── red tabs ──────────────────────────────────────────────────── */
 
+/* logo tab: dark ROG eye (rog-dark.svg) and dark text on red */
 #image.rog {
-    padding: 1px 0 1px 7px;
+    padding: 0 4px 0 0;
 }
 
 #custom-distro {
-    color: @red;
-    padding: 1px 5px;
+    color: @crust;
+    padding: 0 5px;
 }
 
 #image.trixie {
-    padding: 0 7px 0 0;
+    padding: 0;
 }
 
-#custom-cava {
-    color: @red;
-}
-
-/* clock + weather read as one pill: the group carries the pill styling */
-#time {
-    margin: 3px 6px;
-    animation: red-pulse 4s ease-in-out infinite;
-}
-
-#custom-clock,
-#custom-weather {
-    font-weight: 800;
-    text-shadow: 1px 0 0 alpha(@text, 0.5);
-    color: @text;
-}
-
+/* time tab */
 #custom-clock {
-    padding: 1px 0 1px 6px;
+    color: @crust;
+    font-weight: 800;
+    padding: 0 0 0 6px;
 }
 
-/* the 12h/24h switch at the start of the clock pill: a small key cap,
-   steel for 12h, red when 24h is on */
+/* the 12h/24h switch: a small key at the start of the time tab,
+   outlined for 12h, filled dark when 24h is on */
 #custom-clockformat {
     font-size: 8px;
-    color: @steel;
-    border: 1px solid alpha(@steel, 0.5);
+    color: @crust;
+    border: 1px solid alpha(@crust, 0.5);
     padding: 0 4px;
-    margin: 3px 0 3px 6px;
+    margin: 4px 0;
 }
 
 #custom-clockformat.h24 {
     color: @red;
-    border-color: @red;
+    background-color: @crust;
+    border-color: @crust;
 }
 
 #custom-clockformat:hover {
-    border-color: @red_mid;
+    border-color: @crust;
+}
+
+/* ── dark tabs ─────────────────────────────────────────────────── */
+
+#custom-date,
+#custom-weather {
+    color: @text;
 }
 
 #custom-weather {
-    padding: 1px 10px 1px 0;
+    font-weight: 800;
+}
+
+#custom-cava {
+    color: @red;
 }
 
 #custom-netspeed {
@@ -243,7 +246,6 @@ tooltip label {
 }
 
 #workspaces button {
-    padding: 1px 7px;
     min-width: 0;
     box-shadow: none;
     transition: all 0.2s ease;
@@ -254,8 +256,8 @@ tooltip label {
 }
 
 #workspaces button.active {
-    color: @chrome;
-    animation: red-pulse-line 4s ease-in-out infinite;
+    color: @red;
+    box-shadow: inset 0 -2px 0 @red;
 }
 
 #workspaces button.urgent {
@@ -265,7 +267,7 @@ tooltip label {
 
 #workspaces button:hover {
     color: @red_hi;
-    background-color: alpha(@red_bg, 0.5);
+    background-color: alpha(@red_bg, 0.6);
 }
 
 /* notification bell: red with a count when there's something unread, dimmed
