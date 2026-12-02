@@ -48,6 +48,6 @@ while True:
     else:
         # the time sits on the red tab, so its clock icon is drawn dark (crust)
         clock = now.strftime("%H:%M:%S" if hour_format() == "24" else "%I:%M:%S %p")
-        text = f"<span color='#06090d'>\U000f0954</span> {clock}"
+        text = f"<span color='#06090d'>\uf017</span> {clock}"
     print(json.dumps({"text": text, "tooltip": tooltip(now)}), flush=True)
     time.sleep(1 - (time.time() % 1))  # tick on the second
