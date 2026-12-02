@@ -68,7 +68,8 @@ tooltip label {
     margin: 3px 2px;
 }
 
-/* every pill is see-through with a hairline outline in the same red/chrome
+/* every pill has a faint dark tint (enough to read the text over the bar
+   texture) and a hairline outline in the same red/chrome
    gradient as the Hyprland window borders (hypr/hyprland.lua, 45deg). Groups
    (#cpuload, #distro, #time) carry the outline for their modules, so the CPU and
    temperature halves don't get one each. */
@@ -89,7 +90,7 @@ tooltip label {
 #cpuload,
 #distro,
 #time {
-    background-color: transparent;
+    background-color: alpha(@crust, 0.55);
     border: 1px solid @red;
     border-image: linear-gradient(45deg, @red, @red_deep, @chrome, @red_deep, @red) 1;
     border-radius: 0;
