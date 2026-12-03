@@ -1,4 +1,4 @@
-/* ROG Mech — angled tabs hanging from the top edge, ROG red accents */
+/* ROG Mech — solid tabs hanging from the top edge, ROG red accents */
 @import "colors.css";
 
 /* tab fill: a very dark grey (surface0) rather than black, still dark enough to
@@ -30,12 +30,10 @@ tooltip label {
 
 /* ── tabs ──────────────────────────────────────────────────────── */
 
-/* GTK can't clip shapes, so each tab's angled bottom corners are drawn by its
-   background: a 45deg gradient that is transparent for the first 7px leaves a
-   triangle uncovered in that corner. Tabs touch (spacing 0 in config.jsonc):
-     left:   [ red logo  \][ workspaces · kernel · cava · now playing  \]
-     centre:          [/ date ][/ red time \][ weather \]
-     right:                    [/ stats ... ]                            */
+/* solid tabs hanging from the top edge, touching (spacing 0 in config.jsonc):
+     left:   [ red logo ][ workspaces · kernel · cava · now playing ]
+     centre:          [ date ][ red time ][ weather ]
+     right:                    [ stats ... ]                          */
 
 #distro,
 #left,
@@ -43,40 +41,16 @@ tooltip label {
 #time,
 #custom-weather,
 #right {
-    background-color: transparent;
-    background-repeat: no-repeat;
+    background-color: @tab;
     border: none;
     border-radius: 0;
     margin: 0;
+    padding: 0 10px;
 }
 
-/* bottom-right corner cut: tabs whose right end is open */
-#distro {
-    background-image: linear-gradient(-45deg, transparent 7px, @red 7px);
-    padding: 0 16px 0 10px;
-}
-
-#left,
-#custom-weather {
-    background-image: linear-gradient(-45deg, transparent 7px, @tab 7px);
-    padding: 0 16px 0 6px;
-}
-
-/* bottom-left corner cut */
-#custom-date,
-#right {
-    background-image: linear-gradient(45deg, transparent 7px, @tab 7px);
-    padding: 0 6px 0 16px;
-}
-
-/* both corners cut: one gradient per half */
+#distro,
 #time {
-    background-image:
-        linear-gradient(45deg, transparent 7px, @red 7px),
-        linear-gradient(-45deg, transparent 7px, @red 7px);
-    background-size: 51% 100%, 51% 100%;
-    background-position: left, right;
-    padding: 0 16px;
+    background-color: @red;
 }
 
 /* modules inside a tab: no boxes of their own, just room between them.
