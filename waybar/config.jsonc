@@ -3,7 +3,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 26,
+    "height": 20,
     "spacing": 0,
 
     // tabs hanging from the top edge (style.css): a red logo tab and a dark tab on

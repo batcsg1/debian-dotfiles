@@ -125,7 +125,7 @@ tooltip label {
     color: @crust;
     border: 1px solid alpha(@crust, 0.5);
     padding: 0 4px;
-    margin: 4px 0;
+    margin: 2px 0;
 }
 
 #custom-clockformat.h24 {
