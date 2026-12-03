@@ -153,9 +153,10 @@ tooltip label {
     color: @red;
 }
 
+/* network speed: a filled blue block (its old underline colour) with dark text */
 #custom-netspeed {
-    color: @volt;
-    box-shadow: inset 0 -2px 0 @volt_dim;
+    color: @crust;
+    background-color: @volt_dim;
 }
 
 /* ── states ────────────────────────────────────────────────────── */
