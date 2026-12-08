@@ -6,7 +6,7 @@
 @define-color tab alpha(@surface0, 0.92);
 
 * {
-    font-family: "GeistMono Nerd Font", monospace;
+    font-family: "Iosevka Nerd Font", monospace;
     font-size: 9px;
     font-weight: bold;
     min-height: 0;

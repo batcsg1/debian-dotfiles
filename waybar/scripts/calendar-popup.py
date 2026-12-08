@@ -28,7 +28,7 @@ window {
     border-bottom: 2px solid @red;
 }
 * {
-    font-family: "GeistMono Nerd Font", monospace;
+    font-family: "Iosevka Nerd Font", monospace;
     font-size: 11px;
     font-weight: bold;
 }
