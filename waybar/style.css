@@ -1,4 +1,4 @@
-/* ROG Mech — solid tabs hanging from the top edge, ROG red accents */
+/* ROG Mech — solid tabs hanging from the top edge, ice-white accents (Magnetic Mastery palette) */
 @import "colors.css";
 
 /* tab fill: a very dark grey (surface0) rather than black, still dark enough to
@@ -20,7 +20,7 @@ window#waybar {
 
 tooltip {
     background: @base;
-    border: 1px solid @red_mid;
+    border: 1px solid @accent_mid;
     border-radius: 0;
 }
 
@@ -31,8 +31,8 @@ tooltip label {
 /* ── tabs ──────────────────────────────────────────────────────── */
 
 /* solid tabs hanging from the top edge, touching (spacing 0 in config.jsonc):
-     left:   [ red logo ][ workspaces · kernel · cava · now playing ]
-     centre:          [ date ][ red time ][ weather ]
+     left:   [ ice logo ][ workspaces · kernel · cava · now playing ]
+     centre:          [ date ][ ice time ][ weather ]
      right:                    [ stats ... ]                          */
 
 #distro,
@@ -50,7 +50,7 @@ tooltip label {
 
 #distro,
 #time {
-    background-color: @red;
+    background-color: @accent;
 }
 
 /* modules inside a tab: no boxes of their own, just room between them.
@@ -95,9 +95,9 @@ tooltip label {
     padding: 0 7px 0 3px;
 }
 
-/* ── red tabs ──────────────────────────────────────────────────── */
+/* ── ice tabs ──────────────────────────────────────────────────── */
 
-/* logo tab: dark ROG eye (rog-dark.svg) and dark text on red */
+/* logo tab: dark ROG eye (rog-dark.svg) and dark text on ice white */
 #image.rog {
     padding: 0 4px 0 0;
 }
@@ -129,7 +129,7 @@ tooltip label {
 }
 
 #custom-clockformat.h24 {
-    color: @red;
+    color: @accent;
     background-color: @crust;
     border-color: @crust;
 }
@@ -150,7 +150,7 @@ tooltip label {
 }
 
 #custom-cava {
-    color: @red;
+    color: @accent;
 }
 
 /* network speed: a filled blue block (its old underline colour) with dark text */
@@ -225,8 +225,8 @@ tooltip label {
 }
 
 #workspaces button.active {
-    color: @red;
-    box-shadow: inset 0 -2px 0 @red;
+    color: @accent;
+    box-shadow: inset 0 -2px 0 @accent;
 }
 
 #workspaces button.urgent {
@@ -235,24 +235,24 @@ tooltip label {
 }
 
 #workspaces button:hover {
-    color: @red_hi;
-    background-color: alpha(@red_bg, 0.6);
+    color: @accent_hi;
+    background-color: alpha(@accent_bg, 0.6);
 }
 
-/* notification bell: red with a count when there's something unread, dimmed
+/* notification bell: ice white with a count when there's something unread, dimmed
    with a crossed-out bell when Do Not Disturb is on */
 #custom-notifications.unread {
-    color: @red;
-    box-shadow: inset 0 -2px 0 @red;
+    color: @accent;
+    box-shadow: inset 0 -2px 0 @accent;
 }
 
 #custom-notifications.dnd {
     color: @overlay;
 }
 
-/* now playing: red line while playing, dimmed when paused */
+/* now playing: ice-white line while playing, dimmed when paused */
 #mpris {
-    box-shadow: inset 0 -2px 0 @red;
+    box-shadow: inset 0 -2px 0 @accent;
 }
 
 #mpris.paused {

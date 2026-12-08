@@ -1,13 +1,13 @@
 // ROG Mech — icon tints use the palette in colors.css:
-//   red #ff2233   steel #8794a6   overlay #555c68   volt #b8d4ff
+//   accent #ecf6fc   steel #8f9dab   overlay #515c68   volt #a9cbe8
 {
     "layer": "top",
     "position": "top",
     "height": 20,
     "spacing": 0,
 
-    // tabs hanging from the top edge (style.css): a red logo tab and a dark tab on
-    // the left, date | red time | weather in the centre, one long dark tab on the right
+    // tabs hanging from the top edge (style.css): an ice-white logo tab and a dark tab on
+    // the left, date | ice-white time | weather in the centre, one long dark tab on the right
     "modules-left": ["group/distro", "group/left"],
     "modules-center": ["custom/date", "group/time", "custom/weather"],
     "modules-right": ["group/right"],
@@ -43,14 +43,14 @@
     },
 
     "custom/distro": {
-        "format": "<span color='#555c68'>| </span> XIII",
+        "format": "<span color='#515c68'>| </span> XIII",
         "tooltip": false
     },
 
     "custom/kernel": {
         "exec": "uname -r",
         "interval": "once",
-        "format": "<span color='#ff2233'></span> {}",
+        "format": "<span color='#ecf6fc'></span> {}",
         "tooltip": false
     },
 
@@ -94,7 +94,7 @@
         "on-click": "~/.config/waybar/scripts/calendar-popup.py",
         "exec": "exec ~/.config/waybar/scripts/weather.sh",
         "return-type": "json",
-        "format": "<span color='#8794a6'>󰔏</span> {}"
+        "format": "<span color='#8f9dab'>󰔏</span> {}"
     },
 
     "group/cpuload": {
@@ -103,7 +103,7 @@
     },
 
     "temperature": {
-        "format": "<span color='#555c68'>| </span>{temperatureC}°C",
+        "format": "<span color='#515c68'>| </span>{temperatureC}°C",
         "format-critical": "| {temperatureC}°C",
         "warning-threshold": 50,
         "critical-threshold": 80,
@@ -112,13 +112,13 @@
 
     "cpu": {
         "states": { "low": 0, "medium": 40, "high": 75 },
-        "format": "<span color='#ff2233'></span>  {usage}%",
+        "format": "<span color='#ecf6fc'></span>  {usage}%",
         "tooltip": true
     },
 
     "memory": {
         "states": { "low": 0, "medium": 50, "high": 80 },
-        "format": "<span color='#ff2233'></span>  {percentage}%",
+        "format": "<span color='#ecf6fc'></span>  {percentage}%",
         "tooltip": true
     },
 
@@ -126,30 +126,30 @@
         "exec": "~/.config/waybar/scripts/vram.sh",
         "return-type": "json",
         "interval": 5,
-        "format": "<span color='#ff2233'>󰢮</span> {}",
+        "format": "<span color='#ecf6fc'>󰢮</span> {}",
         "tooltip": true
     },
 
     "disk": {
         "on-click": "~/.config/waybar/scripts/disks.py",
         "states": { "low": 0, "medium": 60, "high": 85 },
-        "format": "<span color='#ff2233'>󰋊</span> {percentage_used}%",
+        "format": "<span color='#ecf6fc'>󰋊</span> {percentage_used}%",
         "path": "/"
     },
 
     "wireplumber": {
         "states": { "low": 0, "medium": 40, "high": 75 },
-        "format": "<span color='#ff2233'>󰕾</span> {volume}%",
+        "format": "<span color='#ecf6fc'>󰕾</span> {volume}%",
         "format-muted": "󰝟 ",
         "on-click": "pavucontrol"
     },
 
     "bluetooth": {
-        "format-on": "<span color='#ff2233'>󰂯</span> on",
+        "format-on": "<span color='#ecf6fc'>󰂯</span> on",
         "format-off": "󰂲 off",
         "format-disabled": "󰂲",
-        "format-connected": "<span color='#ff2233'></span> {device_alias}",
-        "format-connected-battery": "<span color='#ff2233'></span> {device_alias} {device_battery_percentage}%",
+        "format-connected": "<span color='#ecf6fc'></span> {device_alias}",
+        "format-connected-battery": "<span color='#ecf6fc'></span> {device_alias} {device_battery_percentage}%",
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
@@ -157,8 +157,8 @@
     },
 
     "network": {
-        "format-wifi": "<span color='#ff2233'>󰤨</span> ",
-        "format-ethernet": "<span color='#ff2233'>󰈀</span> ",
+        "format-wifi": "<span color='#ecf6fc'>󰤨</span> ",
+        "format-ethernet": "<span color='#ecf6fc'>󰈀</span> ",
         "format-disconnected": "󰤭 "
     },
 
@@ -172,8 +172,8 @@
     // what's playing in Brave (YouTube etc.) or any other MPRIS player; hidden
     // when nothing is. Click: play/pause, right-click: next, middle: previous
     "mpris": {
-        "format": "<span color='#ff2233'>󰝚</span> {dynamic}",
-        "format-paused": "<span color='#555c68'>󰏤</span> {dynamic}",
+        "format": "<span color='#ecf6fc'>󰝚</span> {dynamic}",
+        "format-paused": "<span color='#515c68'>󰏤</span> {dynamic}",
         "dynamic-order": ["title", "artist"],
         "dynamic-len": 40,
         "dynamic-separator": " — ",
@@ -199,7 +199,7 @@
     },
 
     "battery": {
-        "format": "<span color='#ff2233'>{icon}</span> {capacity}%",
+        "format": "<span color='#ecf6fc'>{icon}</span> {capacity}%",
         "format-icons": ["", "", "", "", ""],
         "states": { "warning": 25, "critical": 10 }
     }

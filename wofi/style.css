@@ -1,10 +1,10 @@
-/* ROG Mech — launcher: gunmetal panel framed in ROG red */
+/* ROG Mech — launcher: gunmetal panel framed in ice white */
 @import "colors.css";
 
-@keyframes red-glow {
-    0%   { border-color: @red_mid; box-shadow: 0 0 4px alpha(@red, 0.25); }
-    50%  { border-color: @red;     box-shadow: 0 0 10px alpha(@red, 0.55); }
-    100% { border-color: @red_mid; box-shadow: 0 0 4px alpha(@red, 0.25); }
+@keyframes ice-glow {
+    0%   { border-color: @accent_mid; box-shadow: 0 0 4px alpha(@accent, 0.25); }
+    50%  { border-color: @accent;     box-shadow: 0 0 10px alpha(@accent, 0.55); }
+    100% { border-color: @accent_mid; box-shadow: 0 0 4px alpha(@accent, 0.25); }
 }
 
 * {
@@ -12,9 +12,9 @@
     font-size: 14px;
 }
 
-/* the window itself is the red frame (2px shows around #outer-box) */
+/* the window itself is the ice frame (2px shows around #outer-box) */
 #window {
-    background: linear-gradient(135deg, @red, @red_deep 40%, @surface2 70%, @red);
+    background: linear-gradient(135deg, @accent, @accent_deep 40%, @surface2 70%, @accent);
     border-radius: 0;
     border: none;
     color: @text;
@@ -24,7 +24,7 @@
     margin: 2px;
     padding: 10px;
     border-radius: 0;
-    background-color: #000000; /* pure black, opaque so the red frame gradient behind it doesn't tint it */
+    background-color: #000000; /* pure black, opaque so the frame gradient behind it doesn't tint it */
     border: none;
 }
 
@@ -36,17 +36,17 @@
     border-bottom: 2px solid @surface2;
     background-color: @surface0;
     color: @chrome;
-    caret-color: @red;
+    caret-color: @accent;
     box-shadow: none;
 }
 
 #input:focus {
-    border-bottom-color: @red;
+    border-bottom-color: @accent;
     box-shadow: none;
 }
 
 #input image {
-    color: @red;
+    color: @accent;
 }
 
 #scroll {
@@ -72,10 +72,10 @@
 }
 
 #entry:selected {
-    background: linear-gradient(90deg, alpha(@red, 0.22), alpha(@red_deep, 0.10) 60%, transparent);
-    border: 1px solid @red_mid;
-    border-left: 3px solid @red;
-    animation: red-glow 3s ease-in-out infinite;
+    background: linear-gradient(90deg, alpha(@accent, 0.22), alpha(@accent_deep, 0.10) 60%, transparent);
+    border: 1px solid @accent_mid;
+    border-left: 3px solid @accent;
+    animation: ice-glow 3s ease-in-out infinite;
     outline: none;
 }
 

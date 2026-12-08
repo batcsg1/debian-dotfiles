@@ -1,28 +1,32 @@
-/* ROG Mech palette — sourced from hypr/wallpapers/rog_mech.jpg
+/* Magnetic Mastery palette — sourced from hypr/wallpapers/magnetic-mastery.jpg:
+   ice-white accent (#ecf6fc) over steel and slate blues.
    Shared by waybar/style.css, the wofi stylesheets and nwg-dock-hyprland (keep the copies in sync) */
 
-@define-color crust     #06090d;
-@define-color base      #0b1015;
-@define-color mantle    #10161d;
-@define-color surface0  #161d26;
-@define-color surface1  #222b36;
-@define-color surface2  #343a45;
-@define-color overlay   #555c68;
-@define-color steel     #8794a6;
-@define-color subtext   #a9b6c6;
-@define-color text      #d6dde6;
-@define-color chrome    #eef2f6;
+@define-color crust       #07090c;
+@define-color base        #0c1015;
+@define-color mantle      #11161c;
+@define-color surface0    #181e25;
+@define-color surface1    #232b34;
+@define-color surface2    #353f4a;
+@define-color overlay     #515c68;
+@define-color steel       #8f9dab;
+@define-color subtext     #a6b6c6;
+@define-color text        #d4e0ea;
+@define-color chrome      #ecf6fc;
 
-@define-color red       #ff2233;
-@define-color red_hi    #ff5566;
-@define-color red_mid   #c41a28;
-@define-color red_deep  #6b0a12;
-@define-color red_bg    #24090e;
+/* accent: the ice white of the wallpaper's highlights */
+@define-color accent      #ecf6fc;
+@define-color accent_hi   #ffffff;
+@define-color accent_mid  #9fb6c9;
+@define-color accent_deep #3a4754;
+@define-color accent_bg   #151c23;
 
-@define-color volt      #b8d4ff;
-@define-color volt_dim  #6f93c4;
-@define-color amber     #e8a24a;
+@define-color volt        #a9cbe8;
+@define-color volt_dim    #7ca1c2;
+@define-color amber       #e8a24a;
 
-/* load levels on the Waybar pills (low / medium; high is @red) */
-@define-color green     #7fc29b;
-@define-color yellow    #f5c542;
+/* status colours: load levels on the Waybar pills (low / medium / high) and
+   alerts (critical temperature, low battery, lost connection) */
+@define-color green       #7fc29b;
+@define-color yellow      #f5c542;
+@define-color red         #ff4d5e;

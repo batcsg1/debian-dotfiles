@@ -10,4 +10,4 @@ TEMP=$(printf '%.0f' "${TEMP// /}" 2>/dev/null) # newer drivers report decimals,
 PCT=$((USED * 100 / TOTAL))
 if [ "$PCT" -ge 80 ]; then LEVEL=high; elif [ "$PCT" -ge 50 ]; then LEVEL=medium; else LEVEL=low; fi
 GIB=$(awk "BEGIN { printf \"%.1f\", $USED / 1024 }")
-echo "{\"text\":\"${GIB}G <span color='#555c68'>|</span> ${TEMP}°C\",\"percentage\":${PCT},\"class\":\"${LEVEL}\",\"tooltip\":\"${NAME}\\nVRAM ${USED} / ${TOTAL} MiB (${PCT}%)\\nTemperature ${TEMP}°C\"}"
+echo "{\"text\":\"${GIB}G <span color='#515c68'>|</span> ${TEMP}°C\",\"percentage\":${PCT},\"class\":\"${LEVEL}\",\"tooltip\":\"${NAME}\\nVRAM ${USED} / ${TOTAL} MiB (${PCT}%)\\nTemperature ${TEMP}°C\"}"

@@ -1,7 +1,7 @@
 {
   "name": "rog-mech-theme",
   "displayName": "ROG Mech",
-  "description": "Gunmetal + ROG red, lit by a single bolt of electric blue",
+  "description": "Gunmetal + ice white, lit by the steel blues of the Magnetic Mastery wallpaper",
   "version": "0.1.0",
   "publisher": "batcsg1",
   "engines": { "vscode": "^1.70.0" },

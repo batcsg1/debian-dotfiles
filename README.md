@@ -1,34 +1,37 @@
 # dotfiles — ROG Mech
 
-Hyprland desktop on Debian, themed after `hypr/wallpapers/rog_mech.jpg`:
-a mechanical ROG eye behind a dark chain-link mesh, glowing red, with a
-single bolt of electric blue.
+Hyprland desktop on Debian, themed after `hypr/wallpapers/magnetic-mastery.jpg`:
+the ROG eye pressed into a sea of steel-blue particles, its crests catching
+ice-white light.
 
 ## Palette
 
-| Role      | Hex       | Where it comes from            |
-|-----------|-----------|--------------------------------|
-| crust     | `#06090d` | darkest shadows                |
-| base      | `#0b1015` | blue-black backdrop            |
-| surface0  | `#161d26` | mesh in shadow                 |
-| surface1  | `#222b36` | mesh                           |
-| surface2  | `#343a45` | gunmetal plating               |
-| overlay   | `#555c68` | steel edges                    |
-| steel     | `#8794a6` | brushed metal                  |
-| subtext   | `#a9b6c6` | lit mesh highlights            |
-| text      | `#d6dde6` | chrome                         |
-| chrome    | `#eef2f6` | specular highlights            |
-| red       | `#ff2233` | ROG glow                       |
-| red_hi    | `#ff5566` | glow bloom                     |
-| red_mid   | `#c41a28` | glow falloff                   |
-| red_deep  | `#6b0a12` | red reflections on the floor   |
-| red_bg    | `#24090e` | red-tinted shadow              |
-| volt      | `#b8d4ff` | lightning                      |
-| volt_dim  | `#6f93c4` | lightning falloff              |
+| Role        | Hex       | Where it comes from            |
+|-------------|-----------|--------------------------------|
+| crust       | `#07090c` | darkest hollows                |
+| base        | `#0c1015` | blue-black backdrop            |
+| mantle      | `#11161c` | deep troughs                   |
+| surface0    | `#181e25` | particles in shadow            |
+| surface1    | `#232b34` | shaded particles               |
+| surface2    | `#353f4a` | slate swell                    |
+| overlay     | `#515c68` | steel ridges                   |
+| steel       | `#8f9dab` | lit steel                      |
+| subtext     | `#a6b6c6` | crest highlights               |
+| text        | `#d4e0ea` | frost                          |
+| chrome      | `#ecf6fc` | specular highlights            |
+| accent      | `#ecf6fc` | ice-white crests               |
+| accent_hi   | `#ffffff` | bloom                          |
+| accent_mid  | `#9fb6c9` | crest falloff                  |
+| accent_deep | `#3a4754` | slate under the crests         |
+| accent_bg   | `#151c23` | cool shadow                    |
+| volt        | `#a9cbe8` | blue glints                    |
+| volt_dim    | `#7ca1c2` | blue glint falloff             |
+| red         | `#ff4d5e` | alerts only                    |
 
-Red is the only loud colour; volt is used sparingly (links, git branch,
-download speed, urgent states). Corners are square everywhere to match the
-angular mech.
+Ice white is the accent; volt is used sparingly (links, git branch,
+network speed, urgent states). Red is kept only for things that need
+attention: high load, critical temperature, low battery, lost connection,
+errors and deletions. Corners are square everywhere to match the ROG eye.
 
 The palette is repeated in each tool's native format:
 
@@ -45,7 +48,7 @@ The palette is repeated in each tool's native format:
 - `openrgb/rog-mech.sh` (sets motherboard RGB and saves `openrgb/rog-mech.orp`, loaded at Hyprland startup)
 - `tty-clock/rog-mech.sh` (wrapper with the clock's flags; tty-clock has no config file and inherits kitty's ANSI colours. SUPER + C opens it floating)
 - `gtk/` (GTK 2/3/4 settings, copied by `install.sh`; UI and hyprlock font GeistMono Nerd Font, from the Nerd Fonts releases)
-- `pipes/rog-mech.sh` (pipes.sh wrapper, Debian package `pipes-sh`; installed as `pipes`; ROG red, steel and volt pipes from kitty's ANSI colours)
+- `pipes/rog-mech.sh` (pipes.sh wrapper, Debian package `pipes-sh`; installed as `pipes`; ice-white, volt and cyan pipes from kitty's ANSI colours)
 - `cool-retro-term/rog-mech.json` (profile; `rog-mech.sh` stores it in cool-retro-term's database and opens it, bound to SUPER + ALT + T. Flat screen on purpose: curvature draws a fixed grey bezel)
 - `nwg-dock-hyprland/style.css` (dock; `launch.sh` starts one at the bottom of every monitor at Hyprland startup. Not packaged for Debian 13, build it from [source](https://github.com/nwg-piotr/nwg-dock-hyprland))
   `hypr/scripts/steam-apps.sh` gives each installed Steam game its own `steam_app_<id>.desktop` so it can be pinned; rerun after installing a game

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Breathes kitty's cursor, active border and active tab through ROG reds.
-# Run from inside kitty (uses $KITTY_LISTEN_ON):  ~/.config/kitty/red-pulse.sh &
-colors=(6b0a12 a3101d d81a2a ff2233 ff5566 ff2233 d81a2a a3101d)
+# Breathes kitty's cursor, active border and active tab through the ice and steel blues.
+# Run from inside kitty (uses $KITTY_LISTEN_ON):  ~/.config/kitty/ice-pulse.sh &
+colors=(3a4754 8fa5b8 c4d6e4 ecf6fc ffffff ecf6fc c4d6e4 8fa5b8)
 delay=${1:-0.15}
 i=0
 while :; do

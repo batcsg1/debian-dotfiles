@@ -1,17 +1,17 @@
--- Hyprland config — ROG Mech theme
+-- Hyprland config — ROG Mech theme, Magnetic Mastery palette
 -- Reference: https://wiki.hypr.land/Configuring/Start/
 
 -------------------
 ---- PALETTE ----
 -------------------
 
--- ROG Mech, sourced from wallpapers/rog_mech.jpg (full palette in README.md)
+-- Magnetic Mastery, sourced from wallpapers/magnetic-mastery.jpg (full palette in README.md)
 local colors = {
-	red = "ff2233",
-	redDeep = "6b0a12",
-	chrome = "d6dde6",
-	steel = "555c68",
-	surface = "161d26",
+	accent = "ecf6fc",
+	accentDeep = "3a4754",
+	chrome = "7ca1c2",
+	steel = "515c68",
+	surface = "181e25",
 }
 
 ------------------
@@ -74,15 +74,15 @@ hl.config({
 		gaps_out = 20,
 		border_size = 2,
 
-		-- red/chrome gradient that spins around the focused window
+		-- ice/steel-blue gradient that spins around the focused window
 		col = {
 			active_border = {
 				colors = {
-					"rgb(" .. colors.red .. ")",
-					"rgb(" .. colors.redDeep .. ")",
+					"rgb(" .. colors.accent .. ")",
+					"rgb(" .. colors.accentDeep .. ")",
 					"rgb(" .. colors.chrome .. ")",
-					"rgb(" .. colors.redDeep .. ")",
-					"rgb(" .. colors.red .. ")",
+					"rgb(" .. colors.accentDeep .. ")",
+					"rgb(" .. colors.accent .. ")",
 				},
 				angle = 45,
 			},
@@ -105,7 +105,7 @@ hl.config({
 			enabled = true,
 			range = 10,
 			render_power = 3,
-			color = 0x55ff2233, -- faint red underglow on the focused window
+			color = 0x40ecf6fc, -- faint ice glow on the focused window
 			color_inactive = 0x99000000,
 		},
 		blur = {

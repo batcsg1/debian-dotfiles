@@ -1,4 +1,4 @@
-/* ROG Mech — power menu: launcher style, bigger type, red options */
+/* ROG Mech — power menu: launcher style, bigger type, ice-white options */
 @import "style.css";
 
 * {
@@ -12,6 +12,6 @@
 }
 
 #text {
-    color: @red_hi;
+    color: @accent_hi;
     font-weight: bold;
 }

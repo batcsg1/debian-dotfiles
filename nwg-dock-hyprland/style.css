@@ -1,4 +1,4 @@
-/* ROG Mech — gunmetal dock with ROG red underglow, matching the Waybar pills */
+/* ROG Mech — gunmetal dock with an ice-white underglow, matching the Waybar pills */
 @import "colors.css";
 
 * {
@@ -7,7 +7,7 @@
     font-weight: bold;
 }
 
-/* the panel fades out at both ends, like the red line along its top */
+/* the panel fades out at both ends, like the ice line along its top */
 window {
     background: linear-gradient(90deg,
         transparent, alpha(@crust, 0.8) 90px, alpha(@crust, 0.8) calc(100% - 90px), transparent);
@@ -15,7 +15,7 @@ window {
     border-style: none;
     border-top: 2px solid transparent;
     border-image: linear-gradient(90deg,
-        transparent, @red_deep 20%, @red 50%, @red_deep 80%, transparent) 1;
+        transparent, @accent_deep 20%, @accent 50%, @accent_deep 80%, transparent) 1;
 }
 
 /* wide side padding keeps the icons on the solid part, clear of the fade */
@@ -40,24 +40,24 @@ button {
 
 button:hover {
     background-color: alpha(@surface1, 0.95);
-    border-bottom-color: @red_mid;
+    border-bottom-color: @accent_mid;
 }
 
 /* the focused window's app */
 #active {
-    background-color: alpha(@red_bg, 0.9);
-    border-bottom: 2px solid @red;
+    background-color: alpha(@accent_bg, 0.9);
+    border-bottom: 2px solid @accent;
 }
 
 /* the ROG launcher button (first in the dock, -lp start) matches the distro pill;
    it has no CSS name, so it's picked out by position */
 box:first-child > button {
-    background-color: alpha(@red_bg, 0.9);
-    border-bottom: 2px solid @red;
+    background-color: alpha(@accent_bg, 0.9);
+    border-bottom: 2px solid @accent;
 }
 
 box:first-child > button:hover {
-    background-color: alpha(@red_deep, 0.6);
+    background-color: alpha(@accent_deep, 0.6);
 }
 
 button:focus {

@@ -1,7 +1,7 @@
 -- ROG Mech extras: depth-coloured brackets + gunmetal indent guides
 -- (highlight groups are defined in colorscheme.lua)
 return {
-  -- each nesting level of (), [], {} alternates red / steel / electric
+  -- each nesting level of (), [], {} alternates ice / steel / electric
   {
     "HiPhish/rainbow-delimiters.nvim",
     lazy = false, -- attaches on FileType; lazy-loading misses the first buffer
