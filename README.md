@@ -51,6 +51,7 @@ The palette is repeated in each tool's native format:
 - `pipes/rog-mech.sh` (pipes.sh wrapper, Debian package `pipes-sh`; installed as `pipes`; ice-white, volt and cyan pipes from kitty's ANSI colours)
 - `cool-retro-term/rog-mech.json` (profile; `rog-mech.sh` stores it in cool-retro-term's database and opens it, bound to SUPER + ALT + T. Flat screen on purpose: curvature draws a fixed grey bezel)
 - `nwg-dock-hyprland/style.css` (dock; `launch.sh` starts one at the bottom of every monitor at Hyprland startup. Not packaged for Debian 13, build it from [source](https://github.com/nwg-piotr/nwg-dock-hyprland))
+- `immich/magnetic-mastery.css` (custom CSS for the Immich web app; paste into Administration › Settings › Theme Settings › Custom CSS, dark mode)
   `hypr/scripts/steam-apps.sh` gives each installed Steam game its own `steam_app_<id>.desktop` so it can be pinned; rerun after installing a game
 
 ## Install

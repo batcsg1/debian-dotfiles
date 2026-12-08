@@ -1,0 +1,236 @@
+/* ============================================================
+   Magnetic Mastery — ROG theme for Immich (v3-compatible)
+   Ice-white accent over the steel blues of the Magnetic Mastery
+   wallpaper (palette in the dotfiles README). Red is kept for errors.
+   Paste into: Administration > Settings > Theme Settings > Custom CSS
+   Requires dark mode. Hard-refresh (Ctrl+Shift+R) after saving.
+
+   Rule of thumb for Immich v3: paint the page background ONCE on
+   <body>. Inner containers (incl. .immich-scrollbar, which v3 also
+   uses inside cards/dialogs) must stay transparent or panel-coloured.
+   ============================================================ */
+
+:root {
+  /* Immich core tokens (space-separated RGB) */
+  --immich-dark-primary: 236 246 252;
+  --immich-dark-bg: 7 9 12;
+  --immich-dark-fg: 212 224 234;
+  --immich-dark-gray: 17 22 28;
+  --immich-dark-error: 255 77 94;
+  --immich-dark-success: 127 194 155;
+  --immich-dark-warning: 232 162 74;
+
+  /* newer @immich/ui primitives */
+  --immich-ui-primary: 236 246 252;
+  --immich-ui-danger: 255 77 94;
+
+  /* theme knobs */
+  --mm-ice: #ecf6fc;
+  --mm-ice-dim: #9fb6c9;
+  --mm-volt: #7ca1c2;
+  --mm-slate: #3a4754;
+  --mm-steel: #8f9dab;
+  --mm-ink: #07090c; /* text on ice */
+  --mm-panel: #11161c;
+  --mm-panel-raised: #181e25;
+  --mm-chrome: #0c1015;
+  --mm-line: rgba(143, 157, 171, 0.28);
+  --mm-line-soft: rgba(143, 157, 171, 0.14);
+  --mm-glow: 0 0 10px rgba(236, 246, 252, 0.35);
+  --mm-glow-strong: 0 0 18px rgba(236, 246, 252, 0.55);
+}
+
+/* ---------- background: painted once, on body ---------- */
+html.dark body {
+  background-color: #07090c;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(124, 161, 194, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(236, 246, 252, 0.06), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 4px);
+  background-attachment: fixed;
+}
+html.dark #main-content {
+  background: transparent !important;
+}
+
+/* ---------- chrome: nav + sidebar (opaque, no filters) ---------- */
+html.dark nav,
+html.dark aside,
+html.dark [data-slot="sidebar"] {
+  background-color: var(--mm-chrome) !important;
+  border-color: var(--mm-line) !important;
+  position: relative;
+  z-index: 40;
+}
+html.dark nav {
+  border-bottom: 1px solid var(--mm-line);
+  z-index: 50;
+}
+html.dark aside {
+  border-right: 1px solid var(--mm-line);
+}
+
+/* ---------- floating layers: menus, popovers, dialogs ---------- */
+html.dark [role="menu"],
+html.dark [data-slot="popover"],
+html.dark [data-slot="dropdown-menu"],
+html.dark [role="dialog"] {
+  background-color: var(--mm-panel) !important;
+  border: 1px solid var(--mm-line) !important;
+  z-index: 100 !important;
+}
+html.dark [role="dialog"] {
+  box-shadow: 0 0 30px rgba(124, 161, 194, 0.25);
+}
+html.dark [role="menuitem"]:hover,
+html.dark [role="menuitem"]:focus-visible {
+  background-color: rgba(236, 246, 252, 0.08) !important;
+  color: var(--mm-ice) !important;
+}
+
+/* ---------- login card ---------- */
+/* keep the form area transparent so the card reads as one panel */
+html.dark form:has(input[type="password"]),
+html.dark form:has(input[type="password"]) > :not(button) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* password field: the input sits inside a wrapper with the show/hide
+   button. The wrapper becomes the visible field; the input inside it
+   goes clear so there's no second outline. */
+html.dark div:has(> input[type="password"]) {
+  background-color: var(--mm-panel-raised) !important;
+  border: 1px solid var(--mm-line-soft) !important;
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html.dark div:has(> input[type="password"]):focus-within {
+  border-color: var(--mm-ice) !important;
+  box-shadow: var(--mm-glow) !important;
+}
+html.dark div:has(> input[type="password"]) > input,
+html.dark div:has(> input[type="password"]) > input:focus,
+html.dark div:has(> input[type="password"]) button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- sidebar links ---------- */
+html.dark a[data-sveltekit-preload-data]:hover,
+html.dark .immich-text-red-primary,
+html.dark a[aria-current="page"] {
+  color: var(--mm-ice) !important;
+}
+html.dark a[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(124, 161, 194, 0.22), transparent) !important;
+  border-left: 2px solid var(--mm-ice);
+}
+
+/* ---------- buttons ---------- */
+/* ice-filled, so the label is dark ink rather than white */
+html.dark button[data-variant="filled"],
+html.dark .immich-primary-button,
+html.dark button[type="submit"] {
+  background: linear-gradient(135deg, var(--mm-ice) 0%, var(--mm-ice-dim) 100%) !important;
+  color: var(--mm-ink) !important;
+  border: 1px solid rgba(236, 246, 252, 0.6);
+  box-shadow: var(--mm-glow);
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+html.dark button[data-variant="filled"]:hover,
+html.dark .immich-primary-button:hover,
+html.dark button[type="submit"]:hover {
+  box-shadow: var(--mm-glow-strong);
+}
+html.dark button[data-variant="filled"]:active,
+html.dark .immich-primary-button:active,
+html.dark button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* outline / ghost buttons */
+html.dark button[data-variant="outline"],
+html.dark button[data-variant="ghost"]:hover {
+  border-color: var(--mm-line) !important;
+  color: var(--mm-ice) !important;
+}
+
+/* ---------- form inputs ---------- */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: var(--mm-panel-raised) !important;
+  border: 1px solid var(--mm-line-soft) !important;
+  color: rgb(var(--immich-dark-fg)) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: var(--mm-ice) !important;
+  box-shadow: var(--mm-glow) !important;
+  outline: none !important;
+}
+html.dark input[type="checkbox"],
+html.dark input[type="radio"],
+html.dark input[type="range"] {
+  accent-color: var(--mm-ice);
+}
+
+/* ---------- toggles / switches ---------- */
+/* steel blue rather than ice, so the white knob still shows */
+html.dark [role="switch"][aria-checked="true"] {
+  background-color: var(--mm-volt) !important;
+  box-shadow: var(--mm-glow);
+}
+
+/* ---------- timeline thumbnails ---------- */
+html.dark [data-thumbnail-focus-container] {
+  transition: box-shadow 0.15s ease;
+}
+html.dark [data-thumbnail-focus-container]:hover {
+  box-shadow: 0 0 0 1px var(--mm-ice), var(--mm-glow);
+}
+
+/* ---------- progress bars ---------- */
+html.dark progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice));
+}
+html.dark progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice));
+}
+
+/* ---------- text selection ---------- */
+html.dark ::selection {
+  background: rgba(124, 161, 194, 0.4);
+  color: #fff;
+}
+
+/* ---------- scrollbars (thumb styling only; no container backgrounds) ---------- */
+html.dark * {
+  scrollbar-color: var(--mm-slate) transparent;
+  scrollbar-width: thin;
+}
+html.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: var(--mm-slate);
+  border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--mm-steel);
+}
+
+/* ---------- keyboard focus ring ---------- */
+html.dark :focus-visible {
+  outline: 2px solid var(--mm-ice) !important;
+  outline-offset: 2px;
+}
