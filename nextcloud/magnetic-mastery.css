@@ -1,0 +1,242 @@
+/* ============================================================
+   Magnetic Mastery — ROG theme for Nextcloud
+   Ice-white accent over the steel blues of the Magnetic Mastery
+   wallpaper (palette in the dotfiles README). Red is kept for errors.
+   Settings > Administration > Theming > Custom CSS
+   Pair with dark theme + primary colour #ECF6FC in Theming.
+   ============================================================ */
+
+:root,
+body,
+[data-themes*="dark"],
+[data-themes*="dark-highcontrast"] {
+  /* Magnetic Mastery knobs */
+  --mm-ice: #ecf6fc;
+  --mm-ice-dim: #9fb6c9;
+  --mm-volt: #7ca1c2;
+  --mm-slate: #3a4754;
+  --mm-steel: #8f9dab;
+  --mm-ink: #07090c; /* text on ice */
+  --mm-black: #07090c;
+  --mm-panel: #11161c;
+  --mm-chrome: #0c1015;
+  --mm-line: rgba(143, 157, 171, 0.28);
+  --mm-glow: 0 0 10px rgba(236, 246, 252, 0.35);
+
+  /* Nextcloud core tokens (hex, not RGB triplets) */
+  --color-primary: #ecf6fc;
+  --color-primary-default: #ecf6fc;
+  --color-primary-hover: #ffffff;
+  --color-primary-text: #07090c;
+  --color-primary-light: #1a2530;
+  --color-primary-light-text: #a9cbe8;
+  --color-primary-light-hover: #232f3b;
+
+  --color-primary-element: #ecf6fc;
+  --color-primary-element-hover: #ffffff;
+  --color-primary-element-text: #07090c;
+  --color-primary-element-text-dark: #11161c;
+  --color-primary-element-light: #1a2530;
+  --color-primary-element-light-hover: #232f3b;
+  --color-primary-element-light-text: #a9cbe8;
+
+  --color-main-background: #07090c;
+  --color-main-background-rgb: 7, 9, 12;
+  --color-main-background-translucent: rgba(7, 9, 12, 0.92);
+  --color-main-background-blur: rgba(7, 9, 12, 0.85);
+  --color-main-text: #d4e0ea;
+
+  --color-background-plain: #07090c;
+  --color-background-hover: #181e25;
+  --color-background-dark: #11161c;
+  --color-background-darker: #0c1015;
+
+  --color-text-maxcontrast: #8f9dab;
+  --color-text-light: #d4e0ea;
+  --color-text-lighter: #a6b6c6;
+
+  --color-border: #232b34;
+  --color-border-dark: #353f4a;
+  --color-border-maxcontrast: #515c68;
+
+  --color-error: #ff4d5e;
+  --color-warning: #e8a24a;
+  --color-success: #7fc29b;
+  --color-info: #a9cbe8;
+
+  --color-box-shadow: rgba(0, 0, 0, 0.75);
+  --color-box-shadow-rgb: 0, 0, 0;
+  --color-loading-light: #232b34;
+  --color-loading-dark: #ecf6fc;
+
+  --color-scrollbar: linear-gradient(180deg, #8f9dab, #3a4754);
+}
+
+/* ---------- background ---------- */
+body {
+  background-color: var(--mm-black) !important;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(124, 161, 194, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(236, 246, 252, 0.06), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.014) 0 2px, transparent 2px 4px) !important;
+}
+
+/* ---------- header ---------- */
+#header {
+  background-color: var(--mm-chrome) !important;
+  border-bottom: 1px solid var(--mm-line);
+  box-shadow: 0 1px 12px rgba(124, 161, 194, 0.18);
+}
+#header .header-menu__trigger:hover,
+#header .app-menu-entry:hover,
+#header .header-menu__trigger:focus-visible {
+  background-color: rgba(236, 246, 252, 0.10) !important;
+}
+#header .app-menu-entry.app-menu-entry--active::before,
+#header .app-menu-entry--active .app-menu-entry__label {
+  background-color: var(--mm-ice) !important;
+  color: var(--mm-ice);
+}
+#header .app-menu-entry--active img,
+#header .app-menu-entry:hover img {
+  filter: drop-shadow(var(--mm-glow));
+}
+
+/* ---------- navigation sidebar ---------- */
+#app-navigation,
+.app-navigation,
+#app-sidebar,
+.app-sidebar {
+  background-color: var(--mm-chrome) !important;
+  border-right: 1px solid var(--mm-line);
+}
+.app-navigation-entry.active,
+.app-navigation-entry-wrapper.active {
+  background: linear-gradient(90deg, rgba(124,161,194,0.22), transparent) !important;
+  border-left: 2px solid var(--mm-ice);
+  color: var(--mm-ice) !important;
+}
+.app-navigation-entry:hover {
+  background-color: rgba(236, 246, 252, 0.08) !important;
+}
+
+/* ---------- content panels ---------- */
+#app-content,
+#app-content-vue,
+.app-content-list,
+#content-vue {
+  background-color: var(--mm-black) !important;
+}
+.app-content-list-item:hover,
+tr:hover td,
+tr.selected td {
+  background-color: rgba(124, 161, 194, 0.10) !important;
+}
+
+/* ---------- buttons ---------- */
+/* ice-filled, so the label is dark ink rather than white */
+.button-vue--vue-primary,
+button.primary,
+input[type="submit"].primary,
+.button.primary {
+  background: linear-gradient(135deg, var(--mm-ice) 0%, var(--mm-ice-dim) 100%) !important;
+  color: var(--mm-ink) !important;
+  border: 1px solid rgba(236, 246, 252, 0.6) !important;
+  box-shadow: var(--mm-glow);
+  transition: box-shadow .15s ease, transform .1s ease;
+}
+.button-vue--vue-primary:hover,
+button.primary:hover {
+  box-shadow: 0 0 18px rgba(236, 246, 252, 0.55);
+  transform: translateY(-1px);
+}
+
+/* ---------- inputs ---------- */
+input:not([type="range"]),
+textarea,
+select,
+.input-field__input {
+  background-color: var(--mm-panel) !important;
+  border: 1px solid var(--mm-line) !important;
+  color: #d4e0ea !important;
+}
+input:focus,
+textarea:focus,
+.input-field__input:focus {
+  border-color: var(--mm-ice) !important;
+  box-shadow: var(--mm-glow) !important;
+  outline: none !important;
+}
+
+/* ---------- modals, popovers, tooltips ---------- */
+.modal-container,
+.v-popper__inner,
+.popover__inner,
+.app-settings,
+.dialog__modal {
+  background-color: var(--mm-panel) !important;
+  border: 1px solid var(--mm-line) !important;
+  box-shadow: 0 0 30px rgba(124, 161, 194, 0.25) !important;
+}
+
+/* ---------- file list ---------- */
+.files-list__row:hover,
+.files-list__row--active {
+  background-color: rgba(124, 161, 194, 0.12) !important;
+}
+.files-list__row-icon-favorite svg {
+  color: var(--mm-ice) !important;
+}
+.file-picker__file-icon,
+.material-design-icon svg {
+  color: inherit;
+}
+
+/* ---------- progress + loaders ---------- */
+progress::-webkit-progress-value,
+.progress-bar > div,
+.files-list__row-size .progress {
+  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice)) !important;
+  box-shadow: var(--mm-glow);
+}
+
+/* ---------- selection ---------- */
+::selection { background: rgba(124, 161, 194, 0.4); color: #fff; }
+input[type="checkbox"]:checked,
+input[type="radio"]:checked { accent-color: var(--mm-ice); }
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0c1015; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--mm-steel), var(--mm-slate));
+  border-radius: 6px;
+  border: 2px solid #0c1015;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--mm-steel); }
+
+/* ---------- login page ---------- */
+body#body-login #header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+body#body-login #header .logo {
+  filter: drop-shadow(0 0 14px rgba(236, 246, 252, 0.5));
+}
+
+body#body-login .guest-box,
+body#body-login .login-box {
+  background-color: var(--mm-panel) !important;
+  border: 1px solid var(--mm-line) !important;
+  border-radius: 16px;
+  box-shadow: 0 0 34px rgba(124, 161, 194, 0.28) !important;
+}
+
+body#body-login a {
+  color: var(--mm-ice) !important;
+}
+body#body-login a:hover {
+  color: #a9cbe8 !important;
+  text-shadow: var(--mm-glow);
+}
