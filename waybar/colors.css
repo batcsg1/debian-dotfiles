@@ -1,32 +1,32 @@
-/* Magnetic Mastery palette — sourced from hypr/wallpapers/magnetic-mastery.jpg:
-   ice-white accent (#ecf6fc) over steel and slate blues.
+/* Magnetic Mastery palette — sourced from hypr/wallpapers/magnetic-mastery-venom-jade-mint-hud-3840x2160.png:
+   mint accent (#71dfb6) over deep emerald, jade and venom green.
    Shared by waybar/style.css, the wofi stylesheets and nwg-dock-hyprland (keep the copies in sync) */
 
-@define-color crust       #07090c;
-@define-color base        #0c1015;
-@define-color mantle      #11161c;
-@define-color surface0    #181e25;
-@define-color surface1    #232b34;
-@define-color surface2    #353f4a;
-@define-color overlay     #515c68;
-@define-color steel       #8f9dab;
-@define-color subtext     #a6b6c6;
-@define-color text        #d4e0ea;
-@define-color chrome      #ecf6fc;
+@define-color crust       #000805;
+@define-color base        #000c07;
+@define-color mantle      #02170e;
+@define-color surface0    #062217;
+@define-color surface1    #0d3325;
+@define-color surface2    #164a38;
+@define-color overlay     #1f644c;
+@define-color steel       #49af8d;
+@define-color subtext     #8fcfb8;
+@define-color text        #bdf7e9;
+@define-color chrome      #e6fff8;
 
-/* accent: the ice white of the wallpaper's highlights */
-@define-color accent      #ecf6fc;
-@define-color accent_hi   #ffffff;
-@define-color accent_mid  #9fb6c9;
-@define-color accent_deep #3a4754;
-@define-color accent_bg   #151c23;
+/* accent: the mint of the wallpaper's highlights */
+@define-color accent      #71dfb6;
+@define-color accent_hi   #e6fff8;
+@define-color accent_mid  #49af8d;
+@define-color accent_deep #328568;
+@define-color accent_bg   #08291c;
 
-@define-color volt        #a9cbe8;
-@define-color volt_dim    #7ca1c2;
+@define-color volt        #82e67d;
+@define-color volt_dim    #48b351;
 @define-color amber       #e8a24a;
 
 /* status colours: load levels on the Waybar pills (low / medium / high) and
    alerts (critical temperature, low battery, lost connection) */
-@define-color green       #7fc29b;
+@define-color green       #48b351;
 @define-color yellow      #f5c542;
 @define-color red         #ff4d5e;

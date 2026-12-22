@@ -1,7 +1,7 @@
 /* ============================================================
    Magnetic Mastery — ROG theme for Immich (v3-compatible)
-   Ice-white accent over the steel blues of the Magnetic Mastery
-   wallpaper (palette in the dotfiles README). Red is kept for errors.
+   Mint accent over the jade and venom greens of the Magnetic
+   Mastery wallpaper (palette in the dotfiles README). Red is kept for errors.
    Paste into: Administration > Settings > Theme Settings > Custom CSS
    Requires dark mode. Hard-refresh (Ctrl+Shift+R) after saving.
 
@@ -12,40 +12,40 @@
 
 :root {
   /* Immich core tokens (space-separated RGB) */
-  --immich-dark-primary: 236 246 252;
-  --immich-dark-bg: 7 9 12;
-  --immich-dark-fg: 212 224 234;
-  --immich-dark-gray: 17 22 28;
+  --immich-dark-primary: 113 223 182;
+  --immich-dark-bg: 0 8 5;
+  --immich-dark-fg: 189 247 233;
+  --immich-dark-gray: 2 23 14;
   --immich-dark-error: 255 77 94;
-  --immich-dark-success: 127 194 155;
+  --immich-dark-success: 72 179 81;
   --immich-dark-warning: 232 162 74;
 
   /* newer @immich/ui primitives */
-  --immich-ui-primary: 236 246 252;
+  --immich-ui-primary: 113 223 182;
   --immich-ui-danger: 255 77 94;
 
   /* theme knobs */
-  --mm-ice: #ecf6fc;
-  --mm-ice-dim: #9fb6c9;
-  --mm-volt: #7ca1c2;
-  --mm-slate: #3a4754;
-  --mm-steel: #8f9dab;
-  --mm-ink: #07090c; /* text on ice */
-  --mm-panel: #11161c;
-  --mm-panel-raised: #181e25;
-  --mm-chrome: #0c1015;
-  --mm-line: rgba(143, 157, 171, 0.28);
-  --mm-line-soft: rgba(143, 157, 171, 0.14);
-  --mm-glow: 0 0 10px rgba(236, 246, 252, 0.35);
-  --mm-glow-strong: 0 0 18px rgba(236, 246, 252, 0.55);
+  --mm-mint: #71dfb6;
+  --mm-mint-dim: #49af8d;
+  --mm-venom: #48b351;
+  --mm-jade-deep: #328568;
+  --mm-jade: #49af8d;
+  --mm-ink: #000805; /* text on mint */
+  --mm-panel: #02170e;
+  --mm-panel-raised: #062217;
+  --mm-chrome: #000c07;
+  --mm-line: rgba(73, 175, 141, 0.28);
+  --mm-line-soft: rgba(73, 175, 141, 0.14);
+  --mm-glow: 0 0 10px rgba(113, 223, 182, 0.35);
+  --mm-glow-strong: 0 0 18px rgba(113, 223, 182, 0.55);
 }
 
 /* ---------- background: painted once, on body ---------- */
 html.dark body {
-  background-color: #07090c;
+  background-color: #000805;
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(124, 161, 194, 0.12), transparent 55%),
-    radial-gradient(circle at 85% 100%, rgba(236, 246, 252, 0.06), transparent 55%),
+    radial-gradient(circle at 15% 0%, rgba(72, 179, 81, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(113, 223, 182, 0.06), transparent 55%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 4px);
   background-attachment: fixed;
 }
@@ -80,12 +80,12 @@ html.dark [role="dialog"] {
   z-index: 100 !important;
 }
 html.dark [role="dialog"] {
-  box-shadow: 0 0 30px rgba(124, 161, 194, 0.25);
+  box-shadow: 0 0 30px rgba(72, 179, 81, 0.25);
 }
 html.dark [role="menuitem"]:hover,
 html.dark [role="menuitem"]:focus-visible {
-  background-color: rgba(236, 246, 252, 0.08) !important;
-  color: var(--mm-ice) !important;
+  background-color: rgba(113, 223, 182, 0.08) !important;
+  color: var(--mm-mint) !important;
 }
 
 /* ---------- login card ---------- */
@@ -107,7 +107,7 @@ html.dark div:has(> input[type="password"]) {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 html.dark div:has(> input[type="password"]):focus-within {
-  border-color: var(--mm-ice) !important;
+  border-color: var(--mm-mint) !important;
   box-shadow: var(--mm-glow) !important;
 }
 html.dark div:has(> input[type="password"]) > input,
@@ -122,21 +122,21 @@ html.dark div:has(> input[type="password"]) button {
 html.dark a[data-sveltekit-preload-data]:hover,
 html.dark .immich-text-red-primary,
 html.dark a[aria-current="page"] {
-  color: var(--mm-ice) !important;
+  color: var(--mm-mint) !important;
 }
 html.dark a[aria-current="page"] {
-  background: linear-gradient(90deg, rgba(124, 161, 194, 0.22), transparent) !important;
-  border-left: 2px solid var(--mm-ice);
+  background: linear-gradient(90deg, rgba(72, 179, 81, 0.22), transparent) !important;
+  border-left: 2px solid var(--mm-mint);
 }
 
 /* ---------- buttons ---------- */
-/* ice-filled, so the label is dark ink rather than white */
+/* mint-filled, so the label is dark ink rather than white */
 html.dark button[data-variant="filled"],
 html.dark .immich-primary-button,
 html.dark button[type="submit"] {
-  background: linear-gradient(135deg, var(--mm-ice) 0%, var(--mm-ice-dim) 100%) !important;
+  background: linear-gradient(135deg, var(--mm-mint) 0%, var(--mm-mint-dim) 100%) !important;
   color: var(--mm-ink) !important;
-  border: 1px solid rgba(236, 246, 252, 0.6);
+  border: 1px solid rgba(113, 223, 182, 0.6);
   box-shadow: var(--mm-glow);
   transition: box-shadow 0.15s ease, transform 0.1s ease;
 }
@@ -155,7 +155,7 @@ html.dark button[type="submit"]:active {
 html.dark button[data-variant="outline"],
 html.dark button[data-variant="ghost"]:hover {
   border-color: var(--mm-line) !important;
-  color: var(--mm-ice) !important;
+  color: var(--mm-mint) !important;
 }
 
 /* ---------- form inputs ---------- */
@@ -170,20 +170,20 @@ html.dark select {
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 html.dark textarea:focus,
 html.dark select:focus {
-  border-color: var(--mm-ice) !important;
+  border-color: var(--mm-mint) !important;
   box-shadow: var(--mm-glow) !important;
   outline: none !important;
 }
 html.dark input[type="checkbox"],
 html.dark input[type="radio"],
 html.dark input[type="range"] {
-  accent-color: var(--mm-ice);
+  accent-color: var(--mm-mint);
 }
 
 /* ---------- toggles / switches ---------- */
-/* steel blue rather than ice, so the white knob still shows */
+/* venom green rather than mint, so the white knob still shows */
 html.dark [role="switch"][aria-checked="true"] {
-  background-color: var(--mm-volt) !important;
+  background-color: var(--mm-venom) !important;
   box-shadow: var(--mm-glow);
 }
 
@@ -192,26 +192,26 @@ html.dark [data-thumbnail-focus-container] {
   transition: box-shadow 0.15s ease;
 }
 html.dark [data-thumbnail-focus-container]:hover {
-  box-shadow: 0 0 0 1px var(--mm-ice), var(--mm-glow);
+  box-shadow: 0 0 0 1px var(--mm-mint), var(--mm-glow);
 }
 
 /* ---------- progress bars ---------- */
 html.dark progress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice));
+  background: linear-gradient(90deg, var(--mm-venom), var(--mm-mint));
 }
 html.dark progress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice));
+  background: linear-gradient(90deg, var(--mm-venom), var(--mm-mint));
 }
 
 /* ---------- text selection ---------- */
 html.dark ::selection {
-  background: rgba(124, 161, 194, 0.4);
+  background: rgba(72, 179, 81, 0.4);
   color: #fff;
 }
 
 /* ---------- scrollbars (thumb styling only; no container backgrounds) ---------- */
 html.dark * {
-  scrollbar-color: var(--mm-slate) transparent;
+  scrollbar-color: var(--mm-jade-deep) transparent;
   scrollbar-width: thin;
 }
 html.dark ::-webkit-scrollbar {
@@ -222,15 +222,15 @@ html.dark ::-webkit-scrollbar-track {
   background: transparent;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: var(--mm-slate);
+  background: var(--mm-jade-deep);
   border-radius: 4px;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: var(--mm-steel);
+  background: var(--mm-jade);
 }
 
 /* ---------- keyboard focus ring ---------- */
 html.dark :focus-visible {
-  outline: 2px solid var(--mm-ice) !important;
+  outline: 2px solid var(--mm-mint) !important;
   outline-offset: 2px;
 }

@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# ROG Mech — ice-white head, gunmetal body (palette in README.md)
+# ROG Mech — mint head, deep emerald body (palette in README.md)
 
 add_newline = true
 palette = 'rog_mech'
@@ -11,16 +11,16 @@ format = """
 $character"""
 
 [palettes.rog_mech]
-crust = '#07090c'
-surface0 = '#181e25'
-surface1 = '#232b34'
-surface2 = '#353f4a'
-steel = '#8f9dab'
-chrome = '#d4e0ea'
-accent = '#ecf6fc'
-accent_hi = '#ffffff'
+crust = '#000805'
+surface0 = '#062217'
+surface1 = '#0d3325'
+surface2 = '#164a38'
+steel = '#49af8d'
+chrome = '#bdf7e9'
+accent = '#71dfb6'
+accent_hi = '#e6fff8'
 red = '#ff4d5e'
-volt = '#a9cbe8'
+volt = '#82e67d'
 
 # ── line 1: os / shell / user / host / time ──────────────────────
 

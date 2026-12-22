@@ -1,9 +1,9 @@
-# ROG Mech — gunmetal panel, ice-white edge (see README.md)
+# ROG Mech — deep emerald panel, mint edge (see README.md)
 font=Iosevka Nerd Font 10
-background-color=#0c1015e6
-text-color=#d4e0ea
-border-color=#ecf6fc
-progress-color=over #26323e
+background-color=#000c07e6
+text-color=#bdf7e9
+border-color=#71dfb6
+progress-color=over #0f4231
 border-size=2
 border-radius=0
 padding=10
@@ -14,10 +14,10 @@ default-timeout=5000
 max-history=30
 
 [urgency=low]
-border-color=#515c68
+border-color=#1f644c
 
 [urgency=normal]
-border-color=#ecf6fc
+border-color=#71dfb6
 
 [urgency=critical]
 border-color=#ff4d5e
@@ -25,7 +25,7 @@ background-color=#2a1216e6
 default-timeout=0
 
 # internet dropped / restored (hypr/scripts/net-notify.sh): red frame on a dark red
-# background (the one place notifications aren't ice white) while it's down; the card stays until the connection returns
+# background (the one place notifications aren't mint) while it's down; the card stays until the connection returns
 [app-name=Network urgency=critical]
 border-color=#ff4d5e
 background-color=#2a1216e6

@@ -5,13 +5,13 @@
 ---- PALETTE ----
 -------------------
 
--- Magnetic Mastery, sourced from wallpapers/magnetic-mastery.jpg (full palette in README.md)
+-- Magnetic Mastery, sourced from wallpapers/magnetic-mastery-venom-jade-mint-hud-3840x2160.png (full palette in README.md)
 local colors = {
-	accent = "ecf6fc",
-	accentDeep = "3a4754",
-	chrome = "7ca1c2",
-	steel = "515c68",
-	surface = "181e25",
+	accent = "71dfb6",
+	accentDeep = "328568",
+	venom = "48b351",
+	overlay = "1f644c",
+	surface = "062217",
 }
 
 ------------------
@@ -74,13 +74,13 @@ hl.config({
 		gaps_out = 20,
 		border_size = 2,
 
-		-- ice/steel-blue gradient that spins around the focused window
+		-- mint/jade/venom gradient that spins around the focused window
 		col = {
 			active_border = {
 				colors = {
 					"rgb(" .. colors.accent .. ")",
 					"rgb(" .. colors.accentDeep .. ")",
-					"rgb(" .. colors.chrome .. ")",
+					"rgb(" .. colors.venom .. ")",
 					"rgb(" .. colors.accentDeep .. ")",
 					"rgb(" .. colors.accent .. ")",
 				},
@@ -105,7 +105,7 @@ hl.config({
 			enabled = true,
 			range = 10,
 			render_power = 3,
-			color = 0x40ecf6fc, -- faint ice glow on the focused window
+			color = 0x4071dfb6, -- faint mint glow on the focused window
 			color_inactive = 0x99000000,
 		},
 		blur = {

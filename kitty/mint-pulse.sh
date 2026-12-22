@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Breathes kitty's cursor, active border and active tab through the ice and steel blues.
-# Run from inside kitty (uses $KITTY_LISTEN_ON):  ~/.config/kitty/ice-pulse.sh &
-colors=(3a4754 8fa5b8 c4d6e4 ecf6fc ffffff ecf6fc c4d6e4 8fa5b8)
+# Breathes kitty's cursor, active border and active tab through jade and mint.
+# Run from inside kitty (uses $KITTY_LISTEN_ON):  ~/.config/kitty/mint-pulse.sh &
+colors=(328568 49af8d 5cc7a2 71dfb6 bdf7e9 71dfb6 5cc7a2 49af8d)
 delay=${1:-0.15}
 i=0
 while :; do

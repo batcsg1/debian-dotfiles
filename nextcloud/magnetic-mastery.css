@@ -1,9 +1,9 @@
 /* ============================================================
    Magnetic Mastery — ROG theme for Nextcloud
-   Ice-white accent over the steel blues of the Magnetic Mastery
-   wallpaper (palette in the dotfiles README). Red is kept for errors.
+   Mint accent over the jade and venom greens of the Magnetic
+   Mastery wallpaper (palette in the dotfiles README). Red is kept for errors.
    Settings > Administration > Theming > Custom CSS
-   Pair with dark theme + primary colour #ECF6FC in Theming.
+   Pair with dark theme + primary colour #71DFB6 in Theming.
    ============================================================ */
 
 :root,
@@ -11,73 +11,73 @@ body,
 [data-themes*="dark"],
 [data-themes*="dark-highcontrast"] {
   /* Magnetic Mastery knobs */
-  --mm-ice: #ecf6fc;
-  --mm-ice-dim: #9fb6c9;
-  --mm-volt: #7ca1c2;
-  --mm-slate: #3a4754;
-  --mm-steel: #8f9dab;
-  --mm-ink: #07090c; /* text on ice */
-  --mm-black: #07090c;
-  --mm-panel: #11161c;
-  --mm-chrome: #0c1015;
-  --mm-line: rgba(143, 157, 171, 0.28);
-  --mm-glow: 0 0 10px rgba(236, 246, 252, 0.35);
+  --mm-mint: #71dfb6;
+  --mm-mint-dim: #49af8d;
+  --mm-venom: #48b351;
+  --mm-jade-deep: #328568;
+  --mm-jade: #49af8d;
+  --mm-ink: #000805; /* text on mint */
+  --mm-black: #000805;
+  --mm-panel: #02170e;
+  --mm-chrome: #000c07;
+  --mm-line: rgba(73, 175, 141, 0.28);
+  --mm-glow: 0 0 10px rgba(113, 223, 182, 0.35);
 
   /* Nextcloud core tokens (hex, not RGB triplets) */
-  --color-primary: #ecf6fc;
-  --color-primary-default: #ecf6fc;
-  --color-primary-hover: #ffffff;
-  --color-primary-text: #07090c;
-  --color-primary-light: #1a2530;
-  --color-primary-light-text: #a9cbe8;
-  --color-primary-light-hover: #232f3b;
+  --color-primary: #71dfb6;
+  --color-primary-default: #71dfb6;
+  --color-primary-hover: #e6fff8;
+  --color-primary-text: #000805;
+  --color-primary-light: #08291c;
+  --color-primary-light-text: #82e67d;
+  --color-primary-light-hover: #0f4231;
 
-  --color-primary-element: #ecf6fc;
-  --color-primary-element-hover: #ffffff;
-  --color-primary-element-text: #07090c;
-  --color-primary-element-text-dark: #11161c;
-  --color-primary-element-light: #1a2530;
-  --color-primary-element-light-hover: #232f3b;
-  --color-primary-element-light-text: #a9cbe8;
+  --color-primary-element: #71dfb6;
+  --color-primary-element-hover: #e6fff8;
+  --color-primary-element-text: #000805;
+  --color-primary-element-text-dark: #02170e;
+  --color-primary-element-light: #08291c;
+  --color-primary-element-light-hover: #0f4231;
+  --color-primary-element-light-text: #82e67d;
 
-  --color-main-background: #07090c;
-  --color-main-background-rgb: 7, 9, 12;
-  --color-main-background-translucent: rgba(7, 9, 12, 0.92);
-  --color-main-background-blur: rgba(7, 9, 12, 0.85);
-  --color-main-text: #d4e0ea;
+  --color-main-background: #000805;
+  --color-main-background-rgb: 0, 8, 5;
+  --color-main-background-translucent: rgba(0, 8, 5, 0.92);
+  --color-main-background-blur: rgba(0, 8, 5, 0.85);
+  --color-main-text: #bdf7e9;
 
-  --color-background-plain: #07090c;
-  --color-background-hover: #181e25;
-  --color-background-dark: #11161c;
-  --color-background-darker: #0c1015;
+  --color-background-plain: #000805;
+  --color-background-hover: #062217;
+  --color-background-dark: #02170e;
+  --color-background-darker: #000c07;
 
-  --color-text-maxcontrast: #8f9dab;
-  --color-text-light: #d4e0ea;
-  --color-text-lighter: #a6b6c6;
+  --color-text-maxcontrast: #49af8d;
+  --color-text-light: #bdf7e9;
+  --color-text-lighter: #8fcfb8;
 
-  --color-border: #232b34;
-  --color-border-dark: #353f4a;
-  --color-border-maxcontrast: #515c68;
+  --color-border: #0d3325;
+  --color-border-dark: #164a38;
+  --color-border-maxcontrast: #1f644c;
 
   --color-error: #ff4d5e;
   --color-warning: #e8a24a;
-  --color-success: #7fc29b;
-  --color-info: #a9cbe8;
+  --color-success: #48b351;
+  --color-info: #82e67d;
 
   --color-box-shadow: rgba(0, 0, 0, 0.75);
   --color-box-shadow-rgb: 0, 0, 0;
-  --color-loading-light: #232b34;
-  --color-loading-dark: #ecf6fc;
+  --color-loading-light: #0d3325;
+  --color-loading-dark: #71dfb6;
 
-  --color-scrollbar: linear-gradient(180deg, #8f9dab, #3a4754);
+  --color-scrollbar: linear-gradient(180deg, #49af8d, #328568);
 }
 
 /* ---------- background ---------- */
 body {
   background-color: var(--mm-black) !important;
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(124, 161, 194, 0.12), transparent 55%),
-    radial-gradient(circle at 85% 100%, rgba(236, 246, 252, 0.06), transparent 55%),
+    radial-gradient(circle at 15% 0%, rgba(72, 179, 81, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(113, 223, 182, 0.06), transparent 55%),
     repeating-linear-gradient(135deg, rgba(255,255,255,0.014) 0 2px, transparent 2px 4px) !important;
 }
 
@@ -85,17 +85,17 @@ body {
 #header {
   background-color: var(--mm-chrome) !important;
   border-bottom: 1px solid var(--mm-line);
-  box-shadow: 0 1px 12px rgba(124, 161, 194, 0.18);
+  box-shadow: 0 1px 12px rgba(72, 179, 81, 0.18);
 }
 #header .header-menu__trigger:hover,
 #header .app-menu-entry:hover,
 #header .header-menu__trigger:focus-visible {
-  background-color: rgba(236, 246, 252, 0.10) !important;
+  background-color: rgba(113, 223, 182, 0.10) !important;
 }
 #header .app-menu-entry.app-menu-entry--active::before,
 #header .app-menu-entry--active .app-menu-entry__label {
-  background-color: var(--mm-ice) !important;
-  color: var(--mm-ice);
+  background-color: var(--mm-mint) !important;
+  color: var(--mm-mint);
 }
 #header .app-menu-entry--active img,
 #header .app-menu-entry:hover img {
@@ -112,12 +112,12 @@ body {
 }
 .app-navigation-entry.active,
 .app-navigation-entry-wrapper.active {
-  background: linear-gradient(90deg, rgba(124,161,194,0.22), transparent) !important;
-  border-left: 2px solid var(--mm-ice);
-  color: var(--mm-ice) !important;
+  background: linear-gradient(90deg, rgba(72,179,81,0.22), transparent) !important;
+  border-left: 2px solid var(--mm-mint);
+  color: var(--mm-mint) !important;
 }
 .app-navigation-entry:hover {
-  background-color: rgba(236, 246, 252, 0.08) !important;
+  background-color: rgba(113, 223, 182, 0.08) !important;
 }
 
 /* ---------- content panels ---------- */
@@ -130,24 +130,24 @@ body {
 .app-content-list-item:hover,
 tr:hover td,
 tr.selected td {
-  background-color: rgba(124, 161, 194, 0.10) !important;
+  background-color: rgba(72, 179, 81, 0.10) !important;
 }
 
 /* ---------- buttons ---------- */
-/* ice-filled, so the label is dark ink rather than white */
+/* mint-filled, so the label is dark ink rather than white */
 .button-vue--vue-primary,
 button.primary,
 input[type="submit"].primary,
 .button.primary {
-  background: linear-gradient(135deg, var(--mm-ice) 0%, var(--mm-ice-dim) 100%) !important;
+  background: linear-gradient(135deg, var(--mm-mint) 0%, var(--mm-mint-dim) 100%) !important;
   color: var(--mm-ink) !important;
-  border: 1px solid rgba(236, 246, 252, 0.6) !important;
+  border: 1px solid rgba(113, 223, 182, 0.6) !important;
   box-shadow: var(--mm-glow);
   transition: box-shadow .15s ease, transform .1s ease;
 }
 .button-vue--vue-primary:hover,
 button.primary:hover {
-  box-shadow: 0 0 18px rgba(236, 246, 252, 0.55);
+  box-shadow: 0 0 18px rgba(113, 223, 182, 0.55);
   transform: translateY(-1px);
 }
 
@@ -158,12 +158,12 @@ select,
 .input-field__input {
   background-color: var(--mm-panel) !important;
   border: 1px solid var(--mm-line) !important;
-  color: #d4e0ea !important;
+  color: #bdf7e9 !important;
 }
 input:focus,
 textarea:focus,
 .input-field__input:focus {
-  border-color: var(--mm-ice) !important;
+  border-color: var(--mm-mint) !important;
   box-shadow: var(--mm-glow) !important;
   outline: none !important;
 }
@@ -176,16 +176,16 @@ textarea:focus,
 .dialog__modal {
   background-color: var(--mm-panel) !important;
   border: 1px solid var(--mm-line) !important;
-  box-shadow: 0 0 30px rgba(124, 161, 194, 0.25) !important;
+  box-shadow: 0 0 30px rgba(72, 179, 81, 0.25) !important;
 }
 
 /* ---------- file list ---------- */
 .files-list__row:hover,
 .files-list__row--active {
-  background-color: rgba(124, 161, 194, 0.12) !important;
+  background-color: rgba(72, 179, 81, 0.12) !important;
 }
 .files-list__row-icon-favorite svg {
-  color: var(--mm-ice) !important;
+  color: var(--mm-mint) !important;
 }
 .file-picker__file-icon,
 .material-design-icon svg {
@@ -196,24 +196,24 @@ textarea:focus,
 progress::-webkit-progress-value,
 .progress-bar > div,
 .files-list__row-size .progress {
-  background: linear-gradient(90deg, var(--mm-volt), var(--mm-ice)) !important;
+  background: linear-gradient(90deg, var(--mm-venom), var(--mm-mint)) !important;
   box-shadow: var(--mm-glow);
 }
 
 /* ---------- selection ---------- */
-::selection { background: rgba(124, 161, 194, 0.4); color: #fff; }
+::selection { background: rgba(72, 179, 81, 0.4); color: #fff; }
 input[type="checkbox"]:checked,
-input[type="radio"]:checked { accent-color: var(--mm-ice); }
+input[type="radio"]:checked { accent-color: var(--mm-mint); }
 
 /* ---------- scrollbar ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #0c1015; }
+::-webkit-scrollbar-track { background: #000c07; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--mm-steel), var(--mm-slate));
+  background: linear-gradient(180deg, var(--mm-jade), var(--mm-jade-deep));
   border-radius: 6px;
-  border: 2px solid #0c1015;
+  border: 2px solid #000c07;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--mm-steel); }
+::-webkit-scrollbar-thumb:hover { background: var(--mm-jade); }
 
 /* ---------- login page ---------- */
 body#body-login #header {
@@ -222,7 +222,7 @@ body#body-login #header {
   box-shadow: none !important;
 }
 body#body-login #header .logo {
-  filter: drop-shadow(0 0 14px rgba(236, 246, 252, 0.5));
+  filter: drop-shadow(0 0 14px rgba(113, 223, 182, 0.5));
 }
 
 body#body-login .guest-box,
@@ -230,13 +230,13 @@ body#body-login .login-box {
   background-color: var(--mm-panel) !important;
   border: 1px solid var(--mm-line) !important;
   border-radius: 16px;
-  box-shadow: 0 0 34px rgba(124, 161, 194, 0.28) !important;
+  box-shadow: 0 0 34px rgba(72, 179, 81, 0.28) !important;
 }
 
 body#body-login a {
-  color: var(--mm-ice) !important;
+  color: var(--mm-mint) !important;
 }
 body#body-login a:hover {
-  color: #a9cbe8 !important;
+  color: #82e67d !important;
   text-shadow: var(--mm-glow);
 }

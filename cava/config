@@ -304,9 +304,9 @@
 # background must also be defined in hex or remain commented out. 1 = on, 0 = off.
 # You can define as many as 8 different colors. They range from bottom to top of the screen
 gradient = 1
-gradient_color_1 = '#3a4754'
-gradient_color_2 = '#ecf6fc'
-gradient_color_3 = '#d4e0ea'
+gradient_color_1 = '#328568'
+gradient_color_2 = '#71dfb6'
+gradient_color_3 = '#bdf7e9'
 ; gradient_color_4 = '#cccc33'
 ; gradient_color_5 = '#cca633'
 ; gradient_color_6 = '#cc8033'

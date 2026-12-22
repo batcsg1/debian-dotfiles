@@ -1,4 +1,4 @@
-/* ROG Mech — gunmetal dock with an ice-white underglow, matching the Waybar pills */
+/* ROG Mech — deep emerald dock with a mint underglow, matching the Waybar pills */
 @import "colors.css";
 
 * {
@@ -7,7 +7,7 @@
     font-weight: bold;
 }
 
-/* the panel fades out at both ends, like the ice line along its top */
+/* the panel fades out at both ends, like the mint line along its top */
 window {
     background: linear-gradient(90deg,
         transparent, alpha(@crust, 0.8) 90px, alpha(@crust, 0.8) calc(100% - 90px), transparent);

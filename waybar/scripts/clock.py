@@ -12,7 +12,7 @@ import time
 
 STATE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "waybar-clock-format")
 
-SEP = "<span color='#515c68'> | </span>"
+SEP = "<span color='#1f644c'> | </span>"
 
 
 def hour_format():
@@ -24,13 +24,13 @@ def hour_format():
 
 
 def tooltip(now):
-    # same look as the old built-in tooltip: month in text, weekdays in steel, today in ice white
+    # same look as the old built-in tooltip: month in text, weekdays in jade, today in mint
     cal = calendar.TextCalendar(firstweekday=6).formatmonth(now.year, now.month).rstrip("\n").split("\n")
-    lines = [f"<span color='#d4e0ea'><b>{cal[0]}</b></span>", f"<span color='#8f9dab'>{cal[1]}</span>"]
+    lines = [f"<span color='#bdf7e9'><b>{cal[0]}</b></span>", f"<span color='#49af8d'>{cal[1]}</span>"]
     for week in cal[2:]:
         cells = [week[i:i + 3] for i in range(0, len(week), 3)]
         lines.append("".join(
-            f"<span color='#ecf6fc'><b><u>{c}</u></b></span>" if c.strip() == str(now.day) else c
+            f"<span color='#71dfb6'><b><u>{c}</u></b></span>" if c.strip() == str(now.day) else c
             for c in cells))
     return "<tt>" + "\n".join(lines) + "</tt>"
 
@@ -42,12 +42,12 @@ while True:
     now = datetime.datetime.now().astimezone()
     if PART == "date":
         # Nerd Font icons: calendar-month, calendar, globe
-        text = (f"<span color='#8f9dab'>\U000f0e17</span> {now:%a * %b}{SEP}"
-                f"<span color='#8f9dab'>\uf073</span> {now:%Y-%m-%d}{SEP}"
-                f"<span color='#8f9dab'>\uef4b</span> {now:%z}")
+        text = (f"<span color='#49af8d'>\U000f0e17</span> {now:%a * %b}{SEP}"
+                f"<span color='#49af8d'>\uf073</span> {now:%Y-%m-%d}{SEP}"
+                f"<span color='#49af8d'>\uef4b</span> {now:%z}")
     else:
-        # the time sits on the ice-white tab, so its clock icon is drawn dark (crust)
+        # the time sits on the mint tab, so its clock icon is drawn dark (crust)
         clock = now.strftime("%H:%M:%S" if hour_format() == "24" else "%I:%M:%S %p")
-        text = f"<span color='#07090c'>\uf017</span> {clock}"
+        text = f"<span color='#000805'>\uf017</span> {clock}"
     print(json.dumps({"text": text, "tooltip": tooltip(now)}), flush=True)
     time.sleep(1 - (time.time() % 1))  # tick on the second

@@ -1,7 +1,7 @@
-/* ROG Mech — launcher: gunmetal panel framed in ice white */
+/* ROG Mech — launcher: deep emerald panel framed in mint */
 @import "colors.css";
 
-@keyframes ice-glow {
+@keyframes mint-glow {
     0%   { border-color: @accent_mid; box-shadow: 0 0 4px alpha(@accent, 0.25); }
     50%  { border-color: @accent;     box-shadow: 0 0 10px alpha(@accent, 0.55); }
     100% { border-color: @accent_mid; box-shadow: 0 0 4px alpha(@accent, 0.25); }
@@ -12,7 +12,7 @@
     font-size: 14px;
 }
 
-/* the window itself is the ice frame (2px shows around #outer-box) */
+/* the window itself is the mint frame (2px shows around #outer-box) */
 #window {
     background: linear-gradient(135deg, @accent, @accent_deep 40%, @surface2 70%, @accent);
     border-radius: 0;
@@ -75,7 +75,7 @@
     background: linear-gradient(90deg, alpha(@accent, 0.22), alpha(@accent_deep, 0.10) 60%, transparent);
     border: 1px solid @accent_mid;
     border-left: 3px solid @accent;
-    animation: ice-glow 3s ease-in-out infinite;
+    animation: mint-glow 3s ease-in-out infinite;
     outline: none;
 }
 

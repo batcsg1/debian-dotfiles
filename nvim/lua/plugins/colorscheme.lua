@@ -1,37 +1,38 @@
 -- ROG Mech — tokyonight recoloured to match kitty / waybar / hyprland
--- Palette sourced from the magnetic-mastery.jpg wallpaper (see dotfiles README.md)
+-- Palette sourced from the magnetic-mastery-venom-jade-mint-hud-3840x2160.png wallpaper (see dotfiles README.md)
 local rog = {
-  crust = "#07090c",
-  base = "#0c1015",
-  mantle = "#11161c",
-  surface0 = "#181e25",
-  surface1 = "#232b34",
-  surface2 = "#353f4a",
-  overlay = "#515c68",
-  comment = "#6b7380",
-  steel = "#8f9dab",
-  subtext = "#a6b6c6",
-  text = "#d4e0ea",
-  chrome = "#ecf6fc",
+  crust = "#000805",
+  base = "#000c07",
+  mantle = "#02170e",
+  surface0 = "#062217",
+  surface1 = "#0d3325",
+  surface2 = "#164a38",
+  overlay = "#1f644c",
+  comment = "#4a7d6b",
+  steel = "#49af8d",
+  subtext = "#8fcfb8",
+  text = "#bdf7e9",
+  chrome = "#e6fff8",
 
-  accent = "#ecf6fc",
-  accent_hi = "#ffffff",
-  accent_mid = "#9fb6c9",
-  accent_deep = "#3a4754",
-  accent_sel = "#26323e",
+  accent = "#71dfb6",
+  accent_hi = "#e6fff8",
+  accent_mid = "#49af8d",
+  accent_deep = "#328568",
+  accent_sel = "#0f4231",
 
   -- errors and deletions stay red
   red = "#ff4d5e",
 
-  volt = "#a9cbe8",
-  volt_dim = "#7ca1c2",
-  volt_deep = "#1f3047",
+  volt = "#82e67d",
+  volt_dim = "#48b351",
+  volt_deep = "#144a1a",
 
   -- muted support hues (same as kitty ANSI) so code stays readable
   amber = "#e8a24a",
   amber_hi = "#f3c27f",
-  green = "#7fc29b",
-  cyan = "#7fb4c9",
+  green = "#48b351",
+  cyan = "#5cc8d8",
+  blue = "#4fb3c4", -- types and git changes, kept apart from the greens
   rose = "#e57b98",
 }
 
@@ -69,7 +70,7 @@ return {
         c.border_highlight = rog.accent_mid
         c.terminal_black = rog.surface2
 
-        -- syntax: ice white for structure, electric blue for calls, steel for glue
+        -- syntax: mint for structure, venom for calls, jade for glue
         c.red = rog.accent
         c.red1 = rog.accent_mid
         c.magenta = rog.rose -- function / return keywords
@@ -77,7 +78,7 @@ return {
         c.purple = rog.accent_hi -- keywords
         c.blue = rog.volt -- functions
         c.blue0 = rog.volt_deep
-        c.blue1 = rog.volt_dim -- types
+        c.blue1 = rog.blue -- types
         c.blue2 = rog.cyan
         c.blue5 = rog.steel -- operators
         c.blue6 = rog.chrome
@@ -86,16 +87,16 @@ return {
         c.teal = rog.cyan
         c.green = rog.green -- strings
         c.green1 = rog.subtext -- properties
-        c.green2 = "#4f7a63"
+        c.green2 = "#287c2e"
         c.orange = rog.amber -- constants / numbers
         c.yellow = rog.amber_hi -- parameters
 
-        c.git = { add = rog.green, change = rog.volt_dim, delete = rog.red, ignore = rog.overlay }
+        c.git = { add = rog.green, change = rog.blue, delete = rog.red, ignore = rog.overlay }
         c.diff = {
-          add = "#13261c",
-          change = rog.volt_deep,
+          add = "#0c2e10",
+          change = "#0b2f38",
           delete = "#2a1216",
-          text = "#2a4466",
+          text = "#17535f",
         }
         c.error = rog.red
         c.warning = rog.amber
@@ -121,7 +122,7 @@ return {
         hl.PmenuSbar = { bg = rog.surface0 }
         hl.PmenuThumb = { bg = rog.accent_mid }
         hl.TabLineSel = { bg = rog.accent, fg = rog.crust, bold = true }
-        hl.DiagnosticError = { fg = rog.accent }
+        hl.DiagnosticError = { fg = rog.red }
         hl.DiagnosticWarn = { fg = rog.amber }
         hl.DiagnosticInfo = { fg = rog.volt }
         hl.DiagnosticHint = { fg = rog.steel }
@@ -134,7 +135,7 @@ return {
         hl.RogDelim5 = { fg = rog.subtext }
         hl.RogDelim6 = { fg = rog.volt_dim }
 
-        -- indent guides (snacks.indent): gunmetal, ice white for the current scope
+        -- indent guides (snacks.indent): deep emerald, mint for the current scope
         hl.RogIndent = { fg = rog.surface1 }
         hl.RogScope = { fg = rog.accent_mid }
       end,
@@ -145,7 +146,7 @@ return {
     opts = { colorscheme = "tokyonight-night" },
   },
   {
-    -- mode colours: normal = ice white, insert = electric, visual = chrome
+    -- mode colours: normal = mint, insert = venom, visual = chrome
     "nvim-lualine/lualine.nvim",
     opts = function(_, opts)
       local function mode(accent)

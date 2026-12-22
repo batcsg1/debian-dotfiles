@@ -1,59 +1,59 @@
-# ROG Mech — gunmetal + ice white, steel-blue accents (Magnetic Mastery palette) (see README.md)
-theme[main_bg]="#0c1015"
-theme[main_fg]="#d4e0ea"
+# ROG Mech — deep emerald + mint, jade and venom accents (Magnetic Mastery palette) (see README.md)
+theme[main_bg]="#000c07"
+theme[main_fg]="#bdf7e9"
 
-theme[title]="#ecf6fc"
-theme[hi_fg]="#ecf6fc"
-theme[selected_bg]="#26323e"
-theme[selected_fg]="#ecf6fc"
+theme[title]="#71dfb6"
+theme[hi_fg]="#71dfb6"
+theme[selected_bg]="#0f4231"
+theme[selected_fg]="#71dfb6"
 
-theme[inactive_fg]="#515c68"
-theme[graph_text]="#a6b6c6"
-theme[meter_bg]="#181e25"
-theme[proc_misc]="#a9cbe8"
+theme[inactive_fg]="#1f644c"
+theme[graph_text]="#8fcfb8"
+theme[meter_bg]="#062217"
+theme[proc_misc]="#82e67d"
 
-# boxes: ice white for compute, steel for everything else
-theme[cpu_box]="#ecf6fc"
-theme[mem_box]="#515c68"
-theme[net_box]="#515c68"
-theme[proc_box]="#ecf6fc"
-theme[div_line]="#232b34"
+# boxes: mint for compute, dark jade for everything else
+theme[cpu_box]="#71dfb6"
+theme[mem_box]="#1f644c"
+theme[net_box]="#1f644c"
+theme[proc_box]="#71dfb6"
+theme[div_line]="#0d3325"
 
-# temps: cool steel blue -> chrome -> hot red
-theme[temp_start]="#7ca1c2"
-theme[temp_mid]="#d4e0ea"
+# temps: venom green -> chrome -> hot red
+theme[temp_start]="#48b351"
+theme[temp_mid]="#bdf7e9"
 theme[temp_end]="#ff4d5e"
 
-# load: dark steel -> slate -> ice white
-theme[cpu_start]="#515c68"
-theme[cpu_mid]="#9fb6c9"
-theme[cpu_end]="#ecf6fc"
+# load: dark jade -> jade -> mint
+theme[cpu_start]="#1f644c"
+theme[cpu_mid]="#49af8d"
+theme[cpu_end]="#71dfb6"
 
-theme[free_start]="#232b34"
-theme[free_mid]="#515c68"
-theme[free_end]="#a6b6c6"
+theme[free_start]="#0d3325"
+theme[free_mid]="#1f644c"
+theme[free_end]="#8fcfb8"
 
-theme[cached_start]="#1f3047"
-theme[cached_mid]="#7ca1c2"
-theme[cached_end]="#a9cbe8"
+theme[cached_start]="#287c2e"
+theme[cached_mid]="#48b351"
+theme[cached_end]="#82e67d"
 
-theme[available_start]="#232b34"
-theme[available_mid]="#8f9dab"
-theme[available_end]="#d4e0ea"
+theme[available_start]="#0d3325"
+theme[available_mid]="#49af8d"
+theme[available_end]="#bdf7e9"
 
-theme[used_start]="#3a4754"
-theme[used_mid]="#9fb6c9"
-theme[used_end]="#ecf6fc"
+theme[used_start]="#328568"
+theme[used_mid]="#49af8d"
+theme[used_end]="#71dfb6"
 
-# network: download = electric, upload = ice white
-theme[download_start]="#1f3047"
-theme[download_mid]="#7ca1c2"
-theme[download_end]="#a9cbe8"
+# network: download = venom, upload = mint
+theme[download_start]="#287c2e"
+theme[download_mid]="#48b351"
+theme[download_end]="#82e67d"
 
-theme[upload_start]="#3a4754"
-theme[upload_mid]="#9fb6c9"
-theme[upload_end]="#ffffff"
+theme[upload_start]="#328568"
+theme[upload_mid]="#49af8d"
+theme[upload_end]="#e6fff8"
 
-theme[process_start]="#515c68"
-theme[process_mid]="#9fb6c9"
-theme[process_end]="#ecf6fc"
+theme[process_start]="#1f644c"
+theme[process_mid]="#49af8d"
+theme[process_end]="#71dfb6"
