@@ -1,9 +1,9 @@
-# ROG Mech — deep emerald panel, mint edge (see README.md)
+# ROG Mech — fir shadow panel, plumage green edge (see README.md)
 font=Iosevka Nerd Font 10
-background-color=#000c07e6
-text-color=#bdf7e9
-border-color=#71dfb6
-progress-color=over #0f4231
+background-color=#0f1511e6
+text-color=#e3e8e3
+border-color=#8cb88f
+progress-color=over #2c4433
 border-size=2
 border-radius=0
 padding=10
@@ -14,21 +14,21 @@ default-timeout=5000
 max-history=30
 
 [urgency=low]
-border-color=#1f644c
+border-color=#5a6c61
 
 [urgency=normal]
-border-color=#71dfb6
+border-color=#8cb88f
 
 [urgency=critical]
-border-color=#ff4d5e
-background-color=#2a1216e6
+border-color=#f2614f
+background-color=#2c1512e6
 default-timeout=0
 
 # internet dropped / restored (hypr/scripts/net-notify.sh): red frame on a dark red
-# background (the one place notifications aren't mint) while it's down; the card stays until the connection returns
+# background (the one place notifications aren't green) while it's down; the card stays until the connection returns
 [app-name=Network urgency=critical]
-border-color=#ff4d5e
-background-color=#2a1216e6
+border-color=#f2614f
+background-color=#2c1512e6
 
 # toggled by right-clicking the Waybar bell
 [mode=do-not-disturb]

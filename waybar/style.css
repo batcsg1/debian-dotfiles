@@ -1,7 +1,7 @@
-/* ROG Mech — solid tabs hanging from the top edge, mint accents (Magnetic Mastery palette) */
+/* ROG Mech — solid tabs hanging from the top edge, plumage green accents (Kererū palette) */
 @import "colors.css";
 
-/* tab fill: a very dark emerald (surface0) rather than black, still dark enough to
+/* tab fill: a very dark fir (surface0) rather than black, still dark enough to
    read text over the bar texture */
 @define-color tab alpha(@surface0, 0.92);
 
@@ -31,8 +31,8 @@ tooltip label {
 /* ── tabs ──────────────────────────────────────────────────────── */
 
 /* solid tabs hanging from the top edge, touching (spacing 0 in config.jsonc):
-     left:   [ mint logo ][ workspaces · kernel · cava · now playing ]
-     centre:          [ date ][ mint time ][ weather ]
+     left:   [ plumage green logo ][ workspaces · kernel · cava · now playing ]
+     centre:          [ date ][ plumage green time ][ weather ]
      right:                    [ stats ... ]                          */
 
 #distro,
@@ -95,9 +95,9 @@ tooltip label {
     padding: 0 7px 0 3px;
 }
 
-/* ── mint tabs ──────────────────────────────────────────────────── */
+/* ── plumage green tabs ──────────────────────────────────────────────────── */
 
-/* logo tab: dark ROG eye (rog-dark.svg) and dark text on mint */
+/* logo tab: dark ROG eye (rog-dark.svg) and dark text on plumage green */
 #image.rog {
     padding: 0 4px 0 0;
 }
@@ -153,7 +153,7 @@ tooltip label {
     color: @accent;
 }
 
-/* network speed: a filled venom block (its old underline colour) with dark text */
+/* network speed: a filled sky block (its old underline colour) with dark text */
 #custom-netspeed {
     color: @crust;
     background-color: @volt_dim;
@@ -239,7 +239,7 @@ tooltip label {
     background-color: alpha(@accent_bg, 0.6);
 }
 
-/* notification bell: mint with a count when there's something unread, dimmed
+/* notification bell: plumage green with a count when there's something unread, dimmed
    with a crossed-out bell when Do Not Disturb is on */
 #custom-notifications.unread {
     color: @accent;
@@ -250,7 +250,7 @@ tooltip label {
     color: @overlay;
 }
 
-/* now playing: mint line while playing, dimmed when paused */
+/* now playing: plumage green line while playing, dimmed when paused */
 #mpris {
     box-shadow: inset 0 -2px 0 @accent;
 }

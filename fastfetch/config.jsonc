@@ -1,22 +1,22 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    // ROG Mech: $1 = mint, $2 = venom green (see logo.txt)
+    // ROG Mech: $1 = plumage green, $2 = sky blue (see logo.txt)
     "logo": {
         "type": "file",
         "source": "~/.config/fastfetch/logo.txt",
         "padding": { "top": 1, "right": 4 },
         "color": {
-            "1": "38;2;113;223;182",
-            "2": "38;2;72;179;81"
+            "1": "38;2;140;184;143",
+            "2": "38;2;142;174;197"
         }
     },
     "display": {
         "separator": " ",
         "color": {
-            "keys": "38;2;113;223;182",
-            "title": "1;38;2;113;223;182",
-            "output": "38;2;189;247;233",
-            "separator": "38;2;31;100;76"
+            "keys": "38;2;140;184;143",
+            "title": "1;38;2;140;184;143",
+            "output": "38;2;227;232;227",
+            "separator": "38;2;90;108;97"
         },
         "percent": { "type": 9 },
         "bar": { "charElapsed": "█", "charTotal": "░", "borderLeft": "[", "borderRight": "]" }
@@ -24,21 +24,21 @@
     "modules": [
         {
             "type": "title",
-            "color": { "user": "1;38;2;113;223;182", "at": "38;2;31;100;76", "host": "1;38;2;113;223;182" }
+            "color": { "user": "1;38;2;140;184;143", "at": "38;2;90;108;97", "host": "1;38;2;140;184;143" }
         },
-        { "type": "separator", "string": "━", "outputColor": "38;2;50;133;104" },
+        { "type": "separator", "string": "━", "outputColor": "38;2;122;66;80" },
         { "type": "os",       "key": " ", "format": "{3} (Btw)" },
         { "type": "kernel",   "key": " " },
         { "type": "wm",       "key": " " },
         { "type": "shell",    "key": " " },
         { "type": "terminal", "key": " " },
         { "type": "uptime",   "key": " " },
-        { "type": "separator", "string": "━", "outputColor": "38;2;13;51;37" },
-        { "type": "host",     "key": "󰇅 ", "keyColor": "38;2;130;230;125" },
-        { "type": "cpu",      "key": " ", "keyColor": "38;2;130;230;125" },
-        { "type": "gpu",      "key": "󰢮 ", "keyColor": "38;2;130;230;125" },
-        { "type": "memory",   "key": " ", "keyColor": "38;2;130;230;125" },
-        { "type": "disk",     "key": "󰋊 ({mountpoint})", "keyColor": "38;2;130;230;125", "folders": "/:/home:/srv:/opt:/var" },
+        { "type": "separator", "string": "━", "outputColor": "38;2;39;52;44" },
+        { "type": "host",     "key": "󰇅 ", "keyColor": "38;2;182;212;230" },
+        { "type": "cpu",      "key": " ", "keyColor": "38;2;182;212;230" },
+        { "type": "gpu",      "key": "󰢮 ", "keyColor": "38;2;182;212;230" },
+        { "type": "memory",   "key": " ", "keyColor": "38;2;182;212;230" },
+        { "type": "disk",     "key": "󰋊 ({mountpoint})", "keyColor": "38;2;182;212;230", "folders": "/:/home:/srv:/opt:/var" },
         "break",
         { "type": "colors", "symbol": "block" }
     ]

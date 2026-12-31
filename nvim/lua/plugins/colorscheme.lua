@@ -1,39 +1,39 @@
 -- ROG Mech — tokyonight recoloured to match kitty / waybar / hyprland
--- Palette sourced from the magnetic-mastery-venom-jade-mint-hud-3840x2160.png wallpaper (see dotfiles README.md)
+-- Palette sourced from the two-kereru.jpg wallpaper (see dotfiles README.md)
 local rog = {
-  crust = "#000805",
-  base = "#000c07",
-  mantle = "#02170e",
-  surface0 = "#062217",
-  surface1 = "#0d3325",
-  surface2 = "#164a38",
-  overlay = "#1f644c",
-  comment = "#4a7d6b",
-  steel = "#49af8d",
-  subtext = "#8fcfb8",
-  text = "#bdf7e9",
-  chrome = "#e6fff8",
+  crust = "#0a0f0c",
+  base = "#0f1511",
+  mantle = "#141c17",
+  surface0 = "#1b251f",
+  surface1 = "#27342c",
+  surface2 = "#3a4a40",
+  overlay = "#5a6c61",
+  comment = "#7d8f84",
+  steel = "#9aabad",
+  subtext = "#b5c4c4",
+  text = "#e3e8e3",
+  chrome = "#f7f9f5",
 
-  accent = "#71dfb6",
-  accent_hi = "#e6fff8",
-  accent_mid = "#49af8d",
-  accent_deep = "#328568",
-  accent_sel = "#0f4231",
+  accent = "#8cb88f",
+  accent_hi = "#f7f9f5",
+  accent_mid = "#5f8a68",
+  accent_deep = "#7a4250",
+  accent_sel = "#2c4433",
 
   -- errors and deletions stay red
-  red = "#ff4d5e",
+  red = "#f2614f",
 
-  volt = "#82e67d",
-  volt_dim = "#48b351",
-  volt_deep = "#144a1a",
+  volt = "#b6d4e6",
+  volt_dim = "#8eaec5",
+  volt_deep = "#26394a",
 
   -- muted support hues (same as kitty ANSI) so code stays readable
-  amber = "#e8a24a",
-  amber_hi = "#f3c27f",
-  green = "#48b351",
-  cyan = "#5cc8d8",
-  blue = "#4fb3c4", -- types and git changes, kept apart from the greens
-  rose = "#e57b98",
+  amber = "#d9a94a",
+  amber_hi = "#e8cb88",
+  green = "#7fb04f",
+  cyan = "#7fb8b5",
+  blue = "#7ba3c4", -- types and git changes, kept apart from the greens
+  rose = "#d48fa2",
 }
 
 return {
@@ -70,7 +70,7 @@ return {
         c.border_highlight = rog.accent_mid
         c.terminal_black = rog.surface2
 
-        -- syntax: mint for structure, venom for calls, jade for glue
+        -- syntax: green for structure, sky for calls, slate for glue
         c.red = rog.accent
         c.red1 = rog.accent_mid
         c.magenta = rog.rose -- function / return keywords
@@ -87,16 +87,16 @@ return {
         c.teal = rog.cyan
         c.green = rog.green -- strings
         c.green1 = rog.subtext -- properties
-        c.green2 = "#287c2e"
+        c.green2 = "#31502f"
         c.orange = rog.amber -- constants / numbers
         c.yellow = rog.amber_hi -- parameters
 
         c.git = { add = rog.green, change = rog.blue, delete = rog.red, ignore = rog.overlay }
         c.diff = {
-          add = "#0c2e10",
-          change = "#0b2f38",
-          delete = "#2a1216",
-          text = "#17535f",
+          add = "#1c3018",
+          change = "#1c2f3d",
+          delete = "#2c1512",
+          text = "#35566e",
         }
         c.error = rog.red
         c.warning = rog.amber
@@ -135,7 +135,7 @@ return {
         hl.RogDelim5 = { fg = rog.subtext }
         hl.RogDelim6 = { fg = rog.volt_dim }
 
-        -- indent guides (snacks.indent): deep emerald, mint for the current scope
+        -- indent guides (snacks.indent): fir shadow, plumage green for the current scope
         hl.RogIndent = { fg = rog.surface1 }
         hl.RogScope = { fg = rog.accent_mid }
       end,
@@ -146,7 +146,7 @@ return {
     opts = { colorscheme = "tokyonight-night" },
   },
   {
-    -- mode colours: normal = mint, insert = venom, visual = chrome
+    -- mode colours: normal = green, insert = sky, visual = chrome
     "nvim-lualine/lualine.nvim",
     opts = function(_, opts)
       local function mode(accent)

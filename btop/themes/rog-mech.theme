@@ -1,59 +1,59 @@
-# ROG Mech — deep emerald + mint, jade and venom accents (Magnetic Mastery palette) (see README.md)
-theme[main_bg]="#000c07"
-theme[main_fg]="#bdf7e9"
+# ROG Mech — fir shadow + plumage green, plum and sky accents (Kererū palette) (see README.md)
+theme[main_bg]="#0f1511"
+theme[main_fg]="#e3e8e3"
 
-theme[title]="#71dfb6"
-theme[hi_fg]="#71dfb6"
-theme[selected_bg]="#0f4231"
-theme[selected_fg]="#71dfb6"
+theme[title]="#8cb88f"
+theme[hi_fg]="#8cb88f"
+theme[selected_bg]="#2c4433"
+theme[selected_fg]="#8cb88f"
 
-theme[inactive_fg]="#1f644c"
-theme[graph_text]="#8fcfb8"
-theme[meter_bg]="#062217"
-theme[proc_misc]="#82e67d"
+theme[inactive_fg]="#5a6c61"
+theme[graph_text]="#b5c4c4"
+theme[meter_bg]="#1b251f"
+theme[proc_misc]="#b6d4e6"
 
-# boxes: mint for compute, dark jade for everything else
-theme[cpu_box]="#71dfb6"
-theme[mem_box]="#1f644c"
-theme[net_box]="#1f644c"
-theme[proc_box]="#71dfb6"
-theme[div_line]="#0d3325"
+# boxes: plumage green for compute, fir for everything else
+theme[cpu_box]="#8cb88f"
+theme[mem_box]="#5a6c61"
+theme[net_box]="#5a6c61"
+theme[proc_box]="#8cb88f"
+theme[div_line]="#27342c"
 
-# temps: venom green -> chrome -> hot red
-theme[temp_start]="#48b351"
-theme[temp_mid]="#bdf7e9"
-theme[temp_end]="#ff4d5e"
+# temps: sky -> chrome -> hot red
+theme[temp_start]="#8eaec5"
+theme[temp_mid]="#e3e8e3"
+theme[temp_end]="#f2614f"
 
-# load: dark jade -> jade -> mint
-theme[cpu_start]="#1f644c"
-theme[cpu_mid]="#49af8d"
-theme[cpu_end]="#71dfb6"
+# load: fir -> moss -> plumage green
+theme[cpu_start]="#5a6c61"
+theme[cpu_mid]="#5f8a68"
+theme[cpu_end]="#8cb88f"
 
-theme[free_start]="#0d3325"
-theme[free_mid]="#1f644c"
-theme[free_end]="#8fcfb8"
+theme[free_start]="#27342c"
+theme[free_mid]="#5a6c61"
+theme[free_end]="#b5c4c4"
 
-theme[cached_start]="#287c2e"
-theme[cached_mid]="#48b351"
-theme[cached_end]="#82e67d"
+theme[cached_start]="#35566e"
+theme[cached_mid]="#8eaec5"
+theme[cached_end]="#b6d4e6"
 
-theme[available_start]="#0d3325"
-theme[available_mid]="#49af8d"
-theme[available_end]="#bdf7e9"
+theme[available_start]="#27342c"
+theme[available_mid]="#9aabad"
+theme[available_end]="#e3e8e3"
 
-theme[used_start]="#328568"
-theme[used_mid]="#49af8d"
-theme[used_end]="#71dfb6"
+theme[used_start]="#7a4250"
+theme[used_mid]="#5f8a68"
+theme[used_end]="#8cb88f"
 
-# network: download = venom, upload = mint
-theme[download_start]="#287c2e"
-theme[download_mid]="#48b351"
-theme[download_end]="#82e67d"
+# network: download = sky, upload = plum to green
+theme[download_start]="#35566e"
+theme[download_mid]="#8eaec5"
+theme[download_end]="#b6d4e6"
 
-theme[upload_start]="#328568"
-theme[upload_mid]="#49af8d"
-theme[upload_end]="#e6fff8"
+theme[upload_start]="#7a4250"
+theme[upload_mid]="#5f8a68"
+theme[upload_end]="#f7f9f5"
 
-theme[process_start]="#1f644c"
-theme[process_mid]="#49af8d"
-theme[process_end]="#71dfb6"
+theme[process_start]="#5a6c61"
+theme[process_mid]="#5f8a68"
+theme[process_end]="#8cb88f"

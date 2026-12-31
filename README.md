@@ -1,39 +1,43 @@
 # dotfiles — ROG Mech
 
-Hyprland desktop on Debian, themed after
-`hypr/wallpapers/magnetic-mastery-venom-jade-mint-hud-3840x2160.png`:
-the ROG eye in mint, pressed into a sea of jade particles with venom green
-running through it.
+Hyprland desktop on Debian, themed after `hypr/wallpapers/two-kereru.jpg`:
+two kererū (New Zealand wood pigeons) perched in the firs, under a pale sky.
 
 ## Palette
 
+The hues are sampled from the photo; the accents are lifted in brightness, since
+the plumage itself is nearly black on a screen.
+
 | Role        | Hex       | Where it comes from                   |
 |-------------|-----------|---------------------------------------|
-| crust       | `#000805` | darkest hollows                       |
-| base        | `#000c07` | green-black backdrop                  |
-| mantle      | `#02170e` | deep troughs                          |
-| surface0    | `#062217` | particles in shadow                   |
-| surface1    | `#0d3325` | shaded particles                      |
-| surface2    | `#164a38` | emerald swell                         |
-| overlay     | `#1f644c` | dim ridges                            |
-| steel       | `#49af8d` | jade                                  |
-| subtext     | `#8fcfb8` | pale jade                             |
-| text        | `#bdf7e9` | light mint                            |
-| chrome      | `#e6fff8` | specular highlights                   |
-| accent      | `#71dfb6` | mint crests and HUD lines             |
-| accent_hi   | `#e6fff8` | bloom                                 |
-| accent_mid  | `#49af8d` | jade falloff                          |
-| accent_deep | `#328568` | dark jade under the crests            |
-| accent_bg   | `#08291c` | green shadow                          |
-| volt        | `#82e67d` | venom glints                          |
-| volt_dim    | `#48b351` | venom                                 |
-| blue        | `#4fb3c4` | teal glints (code types, git changes) |
-| red         | `#ff4d5e` | alerts only                           |
+| crust       | `#0a0f0c` | wingtip black                         |
+| base        | `#0f1511` | bib shadow                            |
+| mantle      | `#141c17` | deep in the firs                      |
+| surface0    | `#1b251f` | fir in shade                          |
+| surface1    | `#27342c` | fir branches                          |
+| surface2    | `#3a4a40` | far hillside trees                    |
+| overlay     | `#5a6c61` | hazy bush                             |
+| steel       | `#9aabad` | slate wing coverts and roofs          |
+| subtext     | `#b5c4c4` | high cloud                            |
+| text        | `#e3e8e3` | white breast                          |
+| chrome      | `#f7f9f5` | breast in full light                  |
+| accent      | `#8cb88f` | green of the head and neck            |
+| accent_hi   | `#f7f9f5` | breast in full light                  |
+| accent_mid  | `#5f8a68` | mossy neck                            |
+| accent_deep | `#7a4250` | plum of the back and wings            |
+| accent_bg   | `#17251b` | green shadow                          |
+| volt        | `#b6d4e6` | pale sky                              |
+| volt_dim    | `#8eaec5` | deeper sky                            |
+| blue        | `#7ba3c4` | sky, for code types and git changes   |
+| green       | `#7fb04f` | new fir tips                          |
+| amber       | `#d9a94a` | fir cones                             |
+| red         | `#f2614f` | coral bill, alerts only               |
 
-Mint is the accent; volt (venom green) is used sparingly (links, git branch,
-network speed, urgent states). Red is kept only for things that need
-attention: high load, critical temperature, low battery, lost connection,
-errors and deletions. Corners are square everywhere to match the ROG eye.
+The kererū's green is the accent, with its wing plum in gradients and falloffs.
+Volt (sky blue) is used sparingly (links, git branch, network speed, urgent
+states). The coral of the bill is kept only for things that need attention:
+high load, critical temperature, low battery, lost connection, errors and
+deletions. Corners are square everywhere to match the ROG eye.
 
 The palette is repeated in each tool's native format:
 
@@ -50,11 +54,11 @@ The palette is repeated in each tool's native format:
 - `openrgb/rog-mech.sh` (sets motherboard RGB and saves `openrgb/rog-mech.orp`, loaded at Hyprland startup)
 - `tty-clock/rog-mech.sh` (wrapper with the clock's flags; tty-clock has no config file and inherits kitty's ANSI colours. SUPER + C opens it floating)
 - `gtk/` (GTK 2/3/4 settings, copied by `install.sh`; UI and hyprlock font Iosevka Nerd Font, from the Nerd Fonts releases)
-- `pipes/rog-mech.sh` (pipes.sh wrapper, Debian package `pipes-sh`; installed as `pipes`; mint, venom and light mint pipes from kitty's ANSI colours)
+- `pipes/rog-mech.sh` (pipes.sh wrapper, Debian package `pipes-sh`; installed as `pipes`; green, plum and sky pipes from kitty's ANSI colours)
 - `cool-retro-term/rog-mech.json` (profile; `rog-mech.sh` stores it in cool-retro-term's database and opens it, bound to SUPER + ALT + T. Flat screen on purpose: curvature draws a fixed grey bezel)
 - `nwg-dock-hyprland/style.css` (dock; `launch.sh` starts one at the bottom of every monitor at Hyprland startup. Not packaged for Debian 13, build it from [source](https://github.com/nwg-piotr/nwg-dock-hyprland))
-- `immich/magnetic-mastery.css` (custom CSS for the Immich web app; paste into Administration › Settings › Theme Settings › Custom CSS, dark mode)
-- `nextcloud/magnetic-mastery.css` (custom CSS for Nextcloud; paste into Administration settings › Theming › Custom CSS, with the primary colour set to `#71DFB6` and the dark theme)
+- `immich/magnetic-mastery.css` (still the earlier mint palette; custom CSS for the Immich web app; paste into Administration › Settings › Theme Settings › Custom CSS, dark mode)
+- `nextcloud/magnetic-mastery.css` (still the earlier mint palette; custom CSS for Nextcloud; paste into Administration settings › Theming › Custom CSS, with the primary colour set to `#71DFB6` and the dark theme)
   `hypr/scripts/steam-apps.sh` gives each installed Steam game its own `steam_app_<id>.desktop` so it can be pinned; rerun after installing a game
 
 ## Install

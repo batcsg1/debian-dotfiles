@@ -1,8 +1,8 @@
 {
   "name": "ROG Mech",
   "version": 2,
-  "backgroundColor": "#000c07",
-  "fontColor": "#71dfb6",
+  "backgroundColor": "#0f1511",
+  "fontColor": "#8cb88f",
   "flickering": 0.06,
   "horizontalSync": 0.04,
   "staticNoise": 0.08,

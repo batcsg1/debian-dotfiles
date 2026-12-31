@@ -1,32 +1,32 @@
-/* Magnetic Mastery palette — sourced from hypr/wallpapers/magnetic-mastery-venom-jade-mint-hud-3840x2160.png:
-   mint accent (#71dfb6) over deep emerald, jade and venom green.
+/* Kererū palette — sourced from hypr/wallpapers/two-kereru.jpg:
+   plumage green accent (#8cb88f) over fir shadow, plum wings and pale sky.
    Shared by waybar/style.css, the wofi stylesheets and nwg-dock-hyprland (keep the copies in sync) */
 
-@define-color crust       #000805;
-@define-color base        #000c07;
-@define-color mantle      #02170e;
-@define-color surface0    #062217;
-@define-color surface1    #0d3325;
-@define-color surface2    #164a38;
-@define-color overlay     #1f644c;
-@define-color steel       #49af8d;
-@define-color subtext     #8fcfb8;
-@define-color text        #bdf7e9;
-@define-color chrome      #e6fff8;
+@define-color crust       #0a0f0c;
+@define-color base        #0f1511;
+@define-color mantle      #141c17;
+@define-color surface0    #1b251f;
+@define-color surface1    #27342c;
+@define-color surface2    #3a4a40;
+@define-color overlay     #5a6c61;
+@define-color steel       #9aabad;
+@define-color subtext     #b5c4c4;
+@define-color text        #e3e8e3;
+@define-color chrome      #f7f9f5;
 
-/* accent: the mint of the wallpaper's highlights */
-@define-color accent      #71dfb6;
-@define-color accent_hi   #e6fff8;
-@define-color accent_mid  #49af8d;
-@define-color accent_deep #328568;
-@define-color accent_bg   #08291c;
+/* accent: the sage green of the kererū's head */
+@define-color accent      #8cb88f;
+@define-color accent_hi   #f7f9f5;
+@define-color accent_mid  #5f8a68;
+@define-color accent_deep #7a4250;
+@define-color accent_bg   #17251b;
 
-@define-color volt        #82e67d;
-@define-color volt_dim    #48b351;
-@define-color amber       #e8a24a;
+@define-color volt        #b6d4e6;
+@define-color volt_dim    #8eaec5;
+@define-color amber       #d9a94a;
 
 /* status colours: load levels on the Waybar pills (low / medium / high) and
    alerts (critical temperature, low battery, lost connection) */
-@define-color green       #48b351;
-@define-color yellow      #f5c542;
-@define-color red         #ff4d5e;
+@define-color green       #7fb04f;
+@define-color yellow      #e6cf4e;
+@define-color red         #f2614f;
