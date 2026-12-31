@@ -8,17 +8,21 @@ back to steady green and nothing is recorded.
 
     rgb-beat.py          run (started by hyprland.lua)
     rgb-beat.py --test   pulse at 120 bpm for 5 seconds, without any audio
+    rgb-beat.py --list   show the outputs and which one would be listened to
+    rgb-beat.py --output "Built-in"   always listen to this output (part of its name
+                         is enough) instead of following the app; see OUTPUT below
 
 Colours go to an OpenRGB server, because starting `openrgb` once per colour is far too
 slow. One is started here, on localhost only, unless one is already running.
 """
-import array, json, math, os, select, signal, socket, struct, subprocess, sys, threading, time
+import argparse, array, fcntl, json, math, os, select, signal, socket, struct, subprocess, sys, threading, time
 
 REST = (0x48, 0x08, 0x1E)   # between beats: dim plum (never black, so it doesn't strobe)
 BEAT = (0x30, 0xFF, 0x40)   # on the beat, and the steady colour when nothing plays
 FADE = 0.22                 # seconds for a flash to fade to about a third
 MIN_GAP = 0.28              # shortest time between flashes
 SENSITIVITY = 1.35          # how far above the average bass a beat is; lower = more flashes
+OUTPUT = ""                 # always listen to this output, e.g. "Built-in"; empty follows the app
 DEVICE = "ASUS ROG STRIX Z390-F"
 
 RATE, BLOCK = 4000, 80      # 4 kHz mono in 20 ms blocks is plenty for bass
@@ -143,6 +147,14 @@ def output(*command):
         return ""
 
 
+def sinks():
+    """(number, name, description) of every output."""
+    try:
+        return [(s["index"], s["name"], s["description"]) for s in json.loads(output("pactl", "-f", "json", "list", "sinks"))]
+    except ValueError:
+        return []
+
+
 def playing_sink():
     """The output the playing app's sound goes to, or None when nothing is playing.
 
@@ -153,6 +165,11 @@ def playing_sink():
     players = [line.rsplit(" ", 1)[0].lower() for line in lines if line.endswith(" Playing")]
     if not players:
         return None
+    if OUTPUT:
+        for _, name, description in sinks():
+            if OUTPUT.lower() in f"{description} {name}".lower():
+                return name
+        return None  # e.g. an unplugged headset
     try:
         streams = json.loads(output("pactl", "-f", "json", "list", "sink-inputs"))
     except ValueError:
@@ -166,9 +183,8 @@ def playing_sink():
 
     streams.sort(key=from_player, reverse=True)
     if streams:
-        for line in output("pactl", "list", "sinks", "short").splitlines():
-            number, name = line.split("\t")[:2]
-            if number == str(streams[0]["sink"]):
+        for number, name, _ in sinks():
+            if number == streams[0]["sink"]:
                 return name
     return output("pactl", "get-default-sink").strip() or None
 
@@ -231,11 +247,46 @@ def connect():
     sys.exit("rgb-beat: couldn't reach an OpenRGB server")
 
 
+def only_copy():
+    """Two copies would fight over the lights. Waits a little for an old one to finish."""
+    lock = open(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "rgb-beat.lock"), "w")
+    for _ in range(10):
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return lock
+        except OSError:
+            time.sleep(0.5)
+    sys.exit("rgb-beat: already running (stop it with: pkill -f rgb-beat.py)")
+
+
+def stop(server):
+    if server:
+        server.terminate()
+        server.wait()
+
+
 def main():
+    global OUTPUT
+    parser = argparse.ArgumentParser(description="Pulses the RGB to the beat of whatever is playing.")
+    parser.add_argument("--output", default=OUTPUT, help="always listen to this output (part of its name)")
+    parser.add_argument("--list", action="store_true", help="show the outputs and exit")
+    parser.add_argument("--test", action="store_true", help="flash for 5 seconds without audio")
+    options = parser.parse_args()
+    OUTPUT = options.output
+    if OUTPUT and not any(OUTPUT.lower() in f"{d} {n}".lower() for _, n, d in sinks()):
+        print(f"rgb-beat: no output matches {OUTPUT!r} right now, see --list", file=sys.stderr)
+    if options.list:
+        current = playing_sink()
+        for _, name, description in sinks():
+            print("*" if name == current else " ", description)
+        print("(* = listening to this one)" if current else "(nothing is playing)")
+        return
+
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    lock = only_copy()  # held until the script ends
     lights, server = connect()
     try:
-        if "--test" in sys.argv:
+        if options.test:
             lights.direct()
             start = time.monotonic()
             while (t := time.monotonic() - start) < 5:
@@ -243,10 +294,16 @@ def main():
                 time.sleep(FRAME)
             return
         while True:
-            sink = playing_sink()
-            if sink:
-                follow(lights, sink)
-                lights.show(BEAT)
+            try:
+                sink = playing_sink()
+                if sink:
+                    follow(lights, sink)
+                    lights.show(BEAT)
+            except OSError:  # the OpenRGB server went away
+                stop(server)
+                server = None
+                time.sleep(1)
+                lights, server = connect()
             time.sleep(1)
     except KeyboardInterrupt:
         pass
@@ -256,8 +313,7 @@ def main():
             time.sleep(0.2)
         except OSError:
             pass
-        if server:
-            server.terminate()
+        stop(server)
 
 
 if __name__ == "__main__":
