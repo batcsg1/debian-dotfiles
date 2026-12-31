@@ -49,7 +49,7 @@ button:hover {
     border-bottom: 2px solid @accent;
 }
 
-/* the ROG launcher button (first in the dock, -lp start) matches the distro pill;
+/* the kererū launcher button (kereru.png, first in the dock, -lp start) matches the distro pill;
    it has no CSS name, so it's picked out by position */
 box:first-child > button {
     background-color: alpha(@accent_bg, 0.9);
