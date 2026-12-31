@@ -53,7 +53,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("exec hyprpaper")
 	--hl.exec_cmd("mpvpaper -p -o 'no-audio loop hwdec=auto' '*' ~/.config/hypr/wallpapers/rog_mech_live.mp4")
 	--hl.exec_cmd("sleep 2 && exec hyprflow restore")
-	hl.exec_cmd("openrgb -p rog-mech")
+	hl.exec_cmd("~/.config/hypr/scripts/rgb-beat.py") -- loads the rog-mech RGB profile, then pulses to the beat of whatever is playing
 end)
 
 -------------------------------

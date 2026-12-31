@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Pulses the motherboard RGB to the beat of whatever is playing (YouTube, music...).
+
+While a media player reports "Playing" (playerctl), the current output is recorded,
+its bass is picked out and each beat flashes the LEDs from a dim wing plum up to
+plumage green, the colours of openrgb/rog-mech.sh. Paused or stopped, the lights go
+back to steady green and nothing is recorded.
+
+    rgb-beat.py          run (started by hyprland.lua)
+    rgb-beat.py --test   pulse at 120 bpm for 5 seconds, without any audio
+
+Colours go to an OpenRGB server, because starting `openrgb` once per colour is far too
+slow. One is started here, on localhost only, unless one is already running.
+"""
+import array, math, os, select, signal, socket, struct, subprocess, sys, threading, time
+
+REST = (0x48, 0x08, 0x1E)   # between beats: dim plum (never black, so it doesn't strobe)
+BEAT = (0x30, 0xFF, 0x40)   # on the beat, and the steady colour when nothing plays
+FADE = 0.22                 # seconds for a flash to fade to about a third
+MIN_GAP = 0.28              # shortest time between flashes
+SENSITIVITY = 1.35          # how far above the average bass a beat is; lower = more flashes
+DEVICE = "ASUS ROG STRIX Z390-F"
+
+RATE, BLOCK = 4000, 80      # 4 kHz mono in 20 ms blocks is plenty for bass
+FRAME = 1 / 30
+ADDRESS = ("127.0.0.1", 6742)
+
+
+class Beats:
+    """Turns blocks of 16-bit samples into a pulse level from 0 to 1."""
+
+    def __init__(self):
+        self.a = 1 - math.exp(-2 * math.pi * 130 / RATE)  # low-pass at 130 Hz
+        self.lp1 = self.lp2 = self.average = self.previous = self.pulse = 0.0
+        self.since = 1.0
+        self.count = 0
+
+    def feed(self, samples):
+        total = everything = 0.0
+        for s in samples:
+            self.lp1 += self.a * (s - self.lp1)
+            self.lp2 += self.a * (self.lp1 - self.lp2)
+            total += self.lp2 * self.lp2
+            everything += s * s
+        level = math.sqrt(total / len(samples))
+        bassy = level > 0.2 * math.sqrt(everything / len(samples))  # ignores hiss and speech
+        step = len(samples) / RATE
+        self.since += step
+        self.pulse *= math.exp(-step / FADE)
+        if (bassy and level > 40 and level > self.average * SENSITIVITY
+                and level > self.previous and self.since >= MIN_GAP):
+            self.pulse, self.since = 1.0, 0.0
+            self.count += 1
+        self.average += (level - self.average) * step / 0.8
+        self.previous = level
+        return self.pulse
+
+
+class Lights:
+    """The few OpenRGB SDK messages needed to drive one device in Direct mode."""
+
+    def __init__(self):
+        self.sock = socket.create_connection(ADDRESS, timeout=5)
+        self.send(0, 50, b"rgb-beat\0")
+        for self.device in range(struct.unpack("<I", self.ask(0, 0))[0]):
+            name, self.leds = self.describe(self.ask(self.device, 1, struct.pack("<I", 0)))
+            if name.startswith(DEVICE):
+                return
+        raise RuntimeError(f"OpenRGB has no device called {DEVICE}")
+
+    def send(self, device, packet, data=b""):
+        self.sock.sendall(struct.pack("<4sIII", b"ORGB", device, packet, len(data)) + data)
+
+    def receive(self, size):
+        data = b""
+        while len(data) < size:
+            part = self.sock.recv(size - len(data))
+            if not part:
+                raise ConnectionError("OpenRGB server closed the connection")
+            data += part
+        return data
+
+    def ask(self, device, packet, data=b""):
+        self.send(device, packet, data)
+        while True:  # skip anything else the server announces, e.g. a device list update
+            _, _, got, size = struct.unpack("<4sIII", self.receive(16))
+            body = self.receive(size)
+            if got == packet:
+                return body
+
+    @staticmethod
+    def describe(data):
+        """Name and LED count from a (protocol 0) controller description."""
+        at = 8  # past the size and device type
+
+        def number(fmt):
+            nonlocal at
+            value = struct.unpack_from("<" + fmt, data, at)[0]
+            at += struct.calcsize("<" + fmt)
+            return value
+
+        def text():
+            nonlocal at
+            size = number("H")
+            at += size
+            return data[at - size:at].rstrip(b"\0").decode(errors="replace")
+
+        name = [text() for _ in range(5)][0]
+        modes = number("H")
+        at += 4  # active mode
+        for _ in range(modes):
+            text()
+            at += 9 * 4
+            colours = number("H")
+            at += colours * 4
+        for _ in range(number("H")):  # zones
+            text()
+            at += 4 * 4
+            matrix = number("H")
+            at += matrix
+        return name, number("H")
+
+    def direct(self):
+        self.send(self.device, 1100)
+
+    def show(self, colour):
+        colours = struct.pack("<H", self.leds) + bytes((*colour, 0)) * self.leds
+        self.send(self.device, 1050, struct.pack("<I", len(colours) + 4) + colours)
+        # the server can announce changes; drop them so its buffer never fills up
+        while select.select([self.sock], [], [], 0)[0]:
+            if not self.sock.recv(4096):
+                raise ConnectionError("OpenRGB server closed the connection")
+
+
+def mix(pulse):
+    return tuple(round(r + (b - r) * pulse) for r, b in zip(REST, BEAT))
+
+
+def output(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def playing_sink():
+    """The current output's name while a player is playing, otherwise None."""
+    if "Playing" in output("playerctl", "-a", "status").split():
+        return output("pactl", "get-default-sink").strip() or None
+    return None
+
+
+def follow(lights, sink):
+    """Pulse along with this output until playback stops or moves to another output."""
+    recorder = subprocess.Popen(
+        ["parec", f"--device={sink}.monitor", "--format=s16le", f"--rate={RATE}", "--channels=1",
+         "--latency-msec=20", "--client-name=rgb-beat"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    done = threading.Event()
+
+    def watch():
+        while not done.wait(1):
+            if playing_sink() != sink:
+                done.set()
+
+    threading.Thread(target=watch, daemon=True).start()
+    beats, shown, last, pending = Beats(), None, 0.0, b""
+    try:
+        lights.direct()
+        while not done.is_set():
+            if not select.select([recorder.stdout], [], [], 0.2)[0]:
+                continue
+            data = os.read(recorder.stdout.fileno(), 65536)
+            if not data:
+                time.sleep(1)  # the recorder stopped, e.g. the audio server is restarting
+                return
+            pending += data
+            while len(pending) >= BLOCK * 2:
+                beats.feed(array.array("h", pending[:BLOCK * 2]))
+                pending = pending[BLOCK * 2:]
+            colour, now = mix(beats.pulse), time.monotonic()
+            if colour != shown and now - last >= FRAME:
+                lights.show(colour)
+                shown, last = colour, now
+    finally:
+        done.set()
+        recorder.terminate()
+        recorder.wait()
+
+
+def connect():
+    """Connect to the OpenRGB server, starting one if needed. Returns it if started."""
+    try:
+        return Lights(), None
+    except OSError:
+        pass
+    # --server-host matters: by default OpenRGB listens on every network interface
+    server = subprocess.Popen(
+        ["openrgb", "--noautoconnect", "--server", "--server-host", ADDRESS[0], "-p", "rog-mech"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(60):
+        time.sleep(0.5)
+        try:
+            return Lights(), server
+        except (OSError, RuntimeError):  # not listening yet, or still detecting devices
+            if server.poll() is not None:
+                break
+    server.terminate()
+    sys.exit("rgb-beat: couldn't reach an OpenRGB server")
+
+
+def main():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    lights, server = connect()
+    try:
+        if "--test" in sys.argv:
+            lights.direct()
+            start = time.monotonic()
+            while (t := time.monotonic() - start) < 5:
+                lights.show(mix(math.exp(-(t % 0.5) / FADE)))
+                time.sleep(FRAME)
+            return
+        while True:
+            sink = playing_sink()
+            if sink:
+                follow(lights, sink)
+                lights.show(BEAT)
+            time.sleep(1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            lights.show(BEAT)
+            time.sleep(0.2)
+        except OSError:
+            pass
+        if server:
+            server.terminate()
+
+
+if __name__ == "__main__":
+    main()
