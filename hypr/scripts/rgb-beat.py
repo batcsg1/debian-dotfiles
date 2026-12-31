@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pulses the motherboard RGB to the beat of whatever is playing (YouTube, music...).
 
-While a media player reports "Playing" (playerctl), the current output is recorded,
+While a media player reports "Playing" (playerctl), the output it plays to is recorded,
 its bass is picked out and each beat flashes the LEDs from a dim wing plum up to
 plumage green, the colours of openrgb/rog-mech.sh. Paused or stopped, the lights go
 back to steady green and nothing is recorded.
@@ -12,7 +12,7 @@ back to steady green and nothing is recorded.
 Colours go to an OpenRGB server, because starting `openrgb` once per colour is far too
 slow. One is started here, on localhost only, unless one is already running.
 """
-import array, math, os, select, signal, socket, struct, subprocess, sys, threading, time
+import array, json, math, os, select, signal, socket, struct, subprocess, sys, threading, time
 
 REST = (0x48, 0x08, 0x1E)   # between beats: dim plum (never black, so it doesn't strobe)
 BEAT = (0x30, 0xFF, 0x40)   # on the beat, and the steady colour when nothing plays
@@ -144,10 +144,33 @@ def output(*command):
 
 
 def playing_sink():
-    """The current output's name while a player is playing, otherwise None."""
-    if "Playing" in output("playerctl", "-a", "status").split():
-        return output("pactl", "get-default-sink").strip() or None
-    return None
+    """The output the playing app's sound goes to, or None when nothing is playing.
+
+    Apps can be sent to an output other than the default one, so this looks at the
+    player's own audio stream first, then any other active stream, then the default.
+    """
+    lines = output("playerctl", "-a", "status", "-f", "{{playerName}} {{status}}").splitlines()
+    players = [line.rsplit(" ", 1)[0].lower() for line in lines if line.endswith(" Playing")]
+    if not players:
+        return None
+    try:
+        streams = json.loads(output("pactl", "-f", "json", "list", "sink-inputs"))
+    except ValueError:
+        streams = []
+    streams = [s for s in streams if not s.get("corked")]
+
+    def from_player(stream):
+        about = stream.get("properties", {})
+        names = f"{about.get('application.name', '')} {about.get('application.process.binary', '')}".lower()
+        return any(player in names for player in players)
+
+    streams.sort(key=from_player, reverse=True)
+    if streams:
+        for line in output("pactl", "list", "sinks", "short").splitlines():
+            number, name = line.split("\t")[:2]
+            if number == str(streams[0]["sink"]):
+                return name
+    return output("pactl", "get-default-sink").strip() or None
 
 
 def follow(lights, sink):
