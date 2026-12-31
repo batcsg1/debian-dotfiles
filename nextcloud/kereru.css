@@ -1,0 +1,243 @@
+/* ============================================================
+   Kererū — ROG theme for Nextcloud
+   Plumage green accent with the wing plum and pale sky of the two
+   kererū wallpaper (palette in the dotfiles README). Bill coral is for errors.
+   Settings > Administration > Theming > Custom CSS
+   Pair with dark theme + primary colour #8CB88F in Theming.
+   ============================================================ */
+
+:root,
+body,
+[data-themes*="dark"],
+[data-themes*="dark-highcontrast"] {
+  /* Kererū knobs */
+  --kr-green: #8cb88f;
+  --kr-green-dim: #5f8a68;
+  --kr-sky: #8eaec5;
+  --kr-plum: #7a4250;
+  --kr-slate: #9aabad;
+  --kr-ink: #0a0f0c; /* text on green */
+  --kr-black: #0a0f0c;
+  --kr-panel: #141c17;
+  --kr-chrome: #0f1511;
+  --kr-line: rgba(154, 171, 173, 0.28);
+  --kr-glow: 0 0 10px rgba(140, 184, 143, 0.35);
+
+  /* Nextcloud core tokens (hex, not RGB triplets) */
+  --color-primary: #8cb88f;
+  --color-primary-default: #8cb88f;
+  --color-primary-hover: #f7f9f5;
+  --color-primary-text: #0a0f0c;
+  --color-primary-light: #17251b;
+  --color-primary-light-text: #b6d4e6;
+  --color-primary-light-hover: #2c4433;
+
+  --color-primary-element: #8cb88f;
+  --color-primary-element-hover: #f7f9f5;
+  --color-primary-element-text: #0a0f0c;
+  --color-primary-element-text-dark: #141c17;
+  --color-primary-element-light: #17251b;
+  --color-primary-element-light-hover: #2c4433;
+  --color-primary-element-light-text: #b6d4e6;
+
+  --color-main-background: #0a0f0c;
+  --color-main-background-rgb: 10, 15, 12;
+  --color-main-background-translucent: rgba(10, 15, 12, 0.92);
+  --color-main-background-blur: rgba(10, 15, 12, 0.85);
+  --color-main-text: #e3e8e3;
+
+  --color-background-plain: #0a0f0c;
+  --color-background-hover: #1b251f;
+  --color-background-dark: #141c17;
+  --color-background-darker: #0f1511;
+
+  --color-text-maxcontrast: #9aabad;
+  --color-text-light: #e3e8e3;
+  --color-text-lighter: #b5c4c4;
+
+  --color-border: #27342c;
+  --color-border-dark: #3a4a40;
+  --color-border-maxcontrast: #5a6c61;
+
+  --color-error: #f2614f;
+  --color-warning: #d9a94a;
+  --color-success: #7fb04f;
+  --color-info: #b6d4e6;
+
+  --color-box-shadow: rgba(0, 0, 0, 0.75);
+  --color-box-shadow-rgb: 0, 0, 0;
+  --color-loading-light: #27342c;
+  --color-loading-dark: #8cb88f;
+
+  --color-scrollbar: linear-gradient(180deg, #9aabad, #7a4250);
+}
+
+/* ---------- background ---------- */
+body {
+  background-color: var(--kr-black) !important;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(142, 174, 197, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(140, 184, 143, 0.06), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.014) 0 2px, transparent 2px 4px) !important;
+}
+
+/* ---------- header ---------- */
+#header {
+  background-color: var(--kr-chrome) !important;
+  border-bottom: 1px solid var(--kr-line);
+  box-shadow: 0 1px 12px rgba(142, 174, 197, 0.18);
+}
+#header .header-menu__trigger:hover,
+#header .app-menu-entry:hover,
+#header .header-menu__trigger:focus-visible {
+  background-color: rgba(140, 184, 143, 0.10) !important;
+}
+#header .app-menu-entry.app-menu-entry--active::before {
+  background-color: var(--kr-green) !important;
+}
+#header .app-menu-entry--active .app-menu-entry__label {
+  color: var(--kr-green);
+}
+#header .app-menu-entry--active img,
+#header .app-menu-entry:hover img {
+  filter: drop-shadow(var(--kr-glow));
+}
+
+/* ---------- navigation sidebar ---------- */
+#app-navigation,
+.app-navigation,
+#app-sidebar,
+.app-sidebar {
+  background-color: var(--kr-chrome) !important;
+  border-right: 1px solid var(--kr-line);
+}
+.app-navigation-entry.active,
+.app-navigation-entry-wrapper.active {
+  background: linear-gradient(90deg, rgba(122, 66, 80, 0.45), transparent) !important;
+  border-left: 2px solid var(--kr-green);
+  color: var(--kr-green) !important;
+}
+.app-navigation-entry:hover {
+  background-color: rgba(140, 184, 143, 0.08) !important;
+}
+
+/* ---------- content panels ---------- */
+#app-content,
+#app-content-vue,
+.app-content-list,
+#content-vue {
+  background-color: var(--kr-black) !important;
+}
+.app-content-list-item:hover,
+tr:hover td,
+tr.selected td {
+  background-color: rgba(142, 174, 197, 0.10) !important;
+}
+
+/* ---------- buttons ---------- */
+/* green-filled, so the label is dark ink rather than white */
+.button-vue--vue-primary,
+button.primary,
+input[type="submit"].primary,
+.button.primary {
+  background: linear-gradient(135deg, var(--kr-green) 0%, var(--kr-green-dim) 100%) !important;
+  color: var(--kr-ink) !important;
+  border: 1px solid rgba(140, 184, 143, 0.6) !important;
+  box-shadow: var(--kr-glow);
+  transition: box-shadow .15s ease, transform .1s ease;
+}
+.button-vue--vue-primary:hover,
+button.primary:hover {
+  box-shadow: 0 0 18px rgba(140, 184, 143, 0.55);
+  transform: translateY(-1px);
+}
+
+/* ---------- inputs ---------- */
+input:not([type="range"]),
+textarea,
+select,
+.input-field__input {
+  background-color: var(--kr-panel) !important;
+  border: 1px solid var(--kr-line) !important;
+  color: #e3e8e3 !important;
+}
+input:focus,
+textarea:focus,
+.input-field__input:focus {
+  border-color: var(--kr-green) !important;
+  box-shadow: var(--kr-glow) !important;
+  outline: none !important;
+}
+
+/* ---------- modals, popovers, tooltips ---------- */
+.modal-container,
+.v-popper__inner,
+.popover__inner,
+.app-settings,
+.dialog__modal {
+  background-color: var(--kr-panel) !important;
+  border: 1px solid var(--kr-line) !important;
+  box-shadow: 0 0 30px rgba(142, 174, 197, 0.25) !important;
+}
+
+/* ---------- file list ---------- */
+.files-list__row:hover,
+.files-list__row--active {
+  background-color: rgba(142, 174, 197, 0.12) !important;
+}
+.files-list__row-icon-favorite svg {
+  color: var(--kr-green) !important;
+}
+.file-picker__file-icon,
+.material-design-icon svg {
+  color: inherit;
+}
+
+/* ---------- progress + loaders ---------- */
+progress::-webkit-progress-value,
+.progress-bar > div,
+.files-list__row-size .progress {
+  background: linear-gradient(90deg, var(--kr-sky), var(--kr-green)) !important;
+  box-shadow: var(--kr-glow);
+}
+
+/* ---------- selection ---------- */
+::selection { background: rgba(142, 174, 197, 0.4); color: #fff; }
+input[type="checkbox"]:checked,
+input[type="radio"]:checked { accent-color: var(--kr-green); }
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0f1511; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--kr-slate), var(--kr-plum));
+  border-radius: 6px;
+  border: 2px solid #0f1511;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--kr-slate); }
+
+/* ---------- login page ---------- */
+body#body-login #header {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+body#body-login #header .logo {
+  filter: drop-shadow(0 0 14px rgba(140, 184, 143, 0.5));
+}
+
+body#body-login .guest-box,
+body#body-login .login-box {
+  background-color: var(--kr-panel) !important;
+  border: 1px solid var(--kr-line) !important;
+  border-radius: 16px;
+  box-shadow: 0 0 34px rgba(142, 174, 197, 0.28) !important;
+}
+
+body#body-login a {
+  color: var(--kr-green) !important;
+}
+body#body-login a:hover {
+  color: #b6d4e6 !important;
+  text-shadow: var(--kr-glow);
+}

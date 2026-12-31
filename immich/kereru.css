@@ -1,7 +1,7 @@
 /* ============================================================
-   Magnetic Mastery — ROG theme for Immich (v3-compatible)
-   Mint accent over the jade and venom greens of the Magnetic
-   Mastery wallpaper (palette in the dotfiles README). Red is kept for errors.
+   Kererū — ROG theme for Immich (v3-compatible)
+   Plumage green accent with the wing plum and pale sky of the two
+   kererū wallpaper (palette in the dotfiles README). Bill coral is for errors.
    Paste into: Administration > Settings > Theme Settings > Custom CSS
    Requires dark mode. Hard-refresh (Ctrl+Shift+R) after saving.
 
@@ -12,40 +12,40 @@
 
 :root {
   /* Immich core tokens (space-separated RGB) */
-  --immich-dark-primary: 113 223 182;
-  --immich-dark-bg: 0 8 5;
-  --immich-dark-fg: 189 247 233;
-  --immich-dark-gray: 2 23 14;
-  --immich-dark-error: 255 77 94;
-  --immich-dark-success: 72 179 81;
-  --immich-dark-warning: 232 162 74;
+  --immich-dark-primary: 140 184 143;
+  --immich-dark-bg: 10 15 12;
+  --immich-dark-fg: 227 232 227;
+  --immich-dark-gray: 20 28 23;
+  --immich-dark-error: 242 97 79;
+  --immich-dark-success: 127 176 79;
+  --immich-dark-warning: 217 169 74;
 
   /* newer @immich/ui primitives */
-  --immich-ui-primary: 113 223 182;
-  --immich-ui-danger: 255 77 94;
+  --immich-ui-primary: 140 184 143;
+  --immich-ui-danger: 242 97 79;
 
   /* theme knobs */
-  --mm-mint: #71dfb6;
-  --mm-mint-dim: #49af8d;
-  --mm-venom: #48b351;
-  --mm-jade-deep: #328568;
-  --mm-jade: #49af8d;
-  --mm-ink: #000805; /* text on mint */
-  --mm-panel: #02170e;
-  --mm-panel-raised: #062217;
-  --mm-chrome: #000c07;
-  --mm-line: rgba(73, 175, 141, 0.28);
-  --mm-line-soft: rgba(73, 175, 141, 0.14);
-  --mm-glow: 0 0 10px rgba(113, 223, 182, 0.35);
-  --mm-glow-strong: 0 0 18px rgba(113, 223, 182, 0.55);
+  --kr-green: #8cb88f;
+  --kr-green-dim: #5f8a68;
+  --kr-sky: #8eaec5;
+  --kr-plum: #7a4250;
+  --kr-slate: #9aabad;
+  --kr-ink: #0a0f0c; /* text on green */
+  --kr-panel: #141c17;
+  --kr-panel-raised: #1b251f;
+  --kr-chrome: #0f1511;
+  --kr-line: rgba(154, 171, 173, 0.28);
+  --kr-line-soft: rgba(154, 171, 173, 0.14);
+  --kr-glow: 0 0 10px rgba(140, 184, 143, 0.35);
+  --kr-glow-strong: 0 0 18px rgba(140, 184, 143, 0.55);
 }
 
 /* ---------- background: painted once, on body ---------- */
 html.dark body {
-  background-color: #000805;
+  background-color: #0a0f0c;
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(72, 179, 81, 0.12), transparent 55%),
-    radial-gradient(circle at 85% 100%, rgba(113, 223, 182, 0.06), transparent 55%),
+    radial-gradient(circle at 15% 0%, rgba(142, 174, 197, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 100%, rgba(140, 184, 143, 0.06), transparent 55%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 2px, transparent 2px 4px);
   background-attachment: fixed;
 }
@@ -57,17 +57,17 @@ html.dark #main-content {
 html.dark nav,
 html.dark aside,
 html.dark [data-slot="sidebar"] {
-  background-color: var(--mm-chrome) !important;
-  border-color: var(--mm-line) !important;
+  background-color: var(--kr-chrome) !important;
+  border-color: var(--kr-line) !important;
   position: relative;
   z-index: 40;
 }
 html.dark nav {
-  border-bottom: 1px solid var(--mm-line);
+  border-bottom: 1px solid var(--kr-line);
   z-index: 50;
 }
 html.dark aside {
-  border-right: 1px solid var(--mm-line);
+  border-right: 1px solid var(--kr-line);
 }
 
 /* ---------- floating layers: menus, popovers, dialogs ---------- */
@@ -75,17 +75,17 @@ html.dark [role="menu"],
 html.dark [data-slot="popover"],
 html.dark [data-slot="dropdown-menu"],
 html.dark [role="dialog"] {
-  background-color: var(--mm-panel) !important;
-  border: 1px solid var(--mm-line) !important;
+  background-color: var(--kr-panel) !important;
+  border: 1px solid var(--kr-line) !important;
   z-index: 100 !important;
 }
 html.dark [role="dialog"] {
-  box-shadow: 0 0 30px rgba(72, 179, 81, 0.25);
+  box-shadow: 0 0 30px rgba(142, 174, 197, 0.25);
 }
 html.dark [role="menuitem"]:hover,
 html.dark [role="menuitem"]:focus-visible {
-  background-color: rgba(113, 223, 182, 0.08) !important;
-  color: var(--mm-mint) !important;
+  background-color: rgba(140, 184, 143, 0.08) !important;
+  color: var(--kr-green) !important;
 }
 
 /* ---------- login card ---------- */
@@ -101,14 +101,14 @@ html.dark form:has(input[type="password"]) > :not(button) {
    button. The wrapper becomes the visible field; the input inside it
    goes clear so there's no second outline. */
 html.dark div:has(> input[type="password"]) {
-  background-color: var(--mm-panel-raised) !important;
-  border: 1px solid var(--mm-line-soft) !important;
+  background-color: var(--kr-panel-raised) !important;
+  border: 1px solid var(--kr-line-soft) !important;
   border-radius: 0.75rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 html.dark div:has(> input[type="password"]):focus-within {
-  border-color: var(--mm-mint) !important;
-  box-shadow: var(--mm-glow) !important;
+  border-color: var(--kr-green) !important;
+  box-shadow: var(--kr-glow) !important;
 }
 html.dark div:has(> input[type="password"]) > input,
 html.dark div:has(> input[type="password"]) > input:focus,
@@ -122,28 +122,28 @@ html.dark div:has(> input[type="password"]) button {
 html.dark a[data-sveltekit-preload-data]:hover,
 html.dark .immich-text-red-primary,
 html.dark a[aria-current="page"] {
-  color: var(--mm-mint) !important;
+  color: var(--kr-green) !important;
 }
 html.dark a[aria-current="page"] {
-  background: linear-gradient(90deg, rgba(72, 179, 81, 0.22), transparent) !important;
-  border-left: 2px solid var(--mm-mint);
+  background: linear-gradient(90deg, rgba(122, 66, 80, 0.45), transparent) !important;
+  border-left: 2px solid var(--kr-green);
 }
 
 /* ---------- buttons ---------- */
-/* mint-filled, so the label is dark ink rather than white */
+/* green-filled, so the label is dark ink rather than white */
 html.dark button[data-variant="filled"],
 html.dark .immich-primary-button,
 html.dark button[type="submit"] {
-  background: linear-gradient(135deg, var(--mm-mint) 0%, var(--mm-mint-dim) 100%) !important;
-  color: var(--mm-ink) !important;
-  border: 1px solid rgba(113, 223, 182, 0.6);
-  box-shadow: var(--mm-glow);
+  background: linear-gradient(135deg, var(--kr-green) 0%, var(--kr-green-dim) 100%) !important;
+  color: var(--kr-ink) !important;
+  border: 1px solid rgba(140, 184, 143, 0.6);
+  box-shadow: var(--kr-glow);
   transition: box-shadow 0.15s ease, transform 0.1s ease;
 }
 html.dark button[data-variant="filled"]:hover,
 html.dark .immich-primary-button:hover,
 html.dark button[type="submit"]:hover {
-  box-shadow: var(--mm-glow-strong);
+  box-shadow: var(--kr-glow-strong);
 }
 html.dark button[data-variant="filled"]:active,
 html.dark .immich-primary-button:active,
@@ -154,37 +154,37 @@ html.dark button[type="submit"]:active {
 /* outline / ghost buttons */
 html.dark button[data-variant="outline"],
 html.dark button[data-variant="ghost"]:hover {
-  border-color: var(--mm-line) !important;
-  color: var(--mm-mint) !important;
+  border-color: var(--kr-line) !important;
+  color: var(--kr-green) !important;
 }
 
 /* ---------- form inputs ---------- */
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 html.dark textarea,
 html.dark select {
-  background-color: var(--mm-panel-raised) !important;
-  border: 1px solid var(--mm-line-soft) !important;
+  background-color: var(--kr-panel-raised) !important;
+  border: 1px solid var(--kr-line-soft) !important;
   color: rgb(var(--immich-dark-fg)) !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 html.dark textarea:focus,
 html.dark select:focus {
-  border-color: var(--mm-mint) !important;
-  box-shadow: var(--mm-glow) !important;
+  border-color: var(--kr-green) !important;
+  box-shadow: var(--kr-glow) !important;
   outline: none !important;
 }
 html.dark input[type="checkbox"],
 html.dark input[type="radio"],
 html.dark input[type="range"] {
-  accent-color: var(--mm-mint);
+  accent-color: var(--kr-green);
 }
 
 /* ---------- toggles / switches ---------- */
-/* venom green rather than mint, so the white knob still shows */
+/* mossy green rather than the full accent, so the white knob still shows */
 html.dark [role="switch"][aria-checked="true"] {
-  background-color: var(--mm-venom) !important;
-  box-shadow: var(--mm-glow);
+  background-color: var(--kr-green-dim) !important;
+  box-shadow: var(--kr-glow);
 }
 
 /* ---------- timeline thumbnails ---------- */
@@ -192,26 +192,26 @@ html.dark [data-thumbnail-focus-container] {
   transition: box-shadow 0.15s ease;
 }
 html.dark [data-thumbnail-focus-container]:hover {
-  box-shadow: 0 0 0 1px var(--mm-mint), var(--mm-glow);
+  box-shadow: 0 0 0 1px var(--kr-green), var(--kr-glow);
 }
 
 /* ---------- progress bars ---------- */
 html.dark progress::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--mm-venom), var(--mm-mint));
+  background: linear-gradient(90deg, var(--kr-sky), var(--kr-green));
 }
 html.dark progress::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--mm-venom), var(--mm-mint));
+  background: linear-gradient(90deg, var(--kr-sky), var(--kr-green));
 }
 
 /* ---------- text selection ---------- */
 html.dark ::selection {
-  background: rgba(72, 179, 81, 0.4);
+  background: rgba(142, 174, 197, 0.4);
   color: #fff;
 }
 
 /* ---------- scrollbars (thumb styling only; no container backgrounds) ---------- */
 html.dark * {
-  scrollbar-color: var(--mm-jade-deep) transparent;
+  scrollbar-color: var(--kr-plum) transparent;
   scrollbar-width: thin;
 }
 html.dark ::-webkit-scrollbar {
@@ -222,15 +222,15 @@ html.dark ::-webkit-scrollbar-track {
   background: transparent;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: var(--mm-jade-deep);
+  background: var(--kr-plum);
   border-radius: 4px;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: var(--mm-jade);
+  background: var(--kr-slate);
 }
 
 /* ---------- keyboard focus ring ---------- */
 html.dark :focus-visible {
-  outline: 2px solid var(--mm-mint) !important;
+  outline: 2px solid var(--kr-green) !important;
   outline-offset: 2px;
 }
