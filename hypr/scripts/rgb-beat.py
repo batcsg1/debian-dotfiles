@@ -21,7 +21,7 @@ REST = (0x48, 0x08, 0x1E)   # between beats: dim plum (never black, so it doesn'
 BEAT = (0x30, 0xFF, 0x40)   # on the beat, and the steady colour when nothing plays
 FADE = 0.22                 # seconds for a flash to fade to about a third
 MIN_GAP = 0.28              # shortest time between flashes
-SENSITIVITY = 1.35          # how far above the average bass a beat is; lower = more flashes
+SENSITIVITY = 1.15          # how far above the average bass a beat is; lower = more flashes
 OUTPUT = ""                 # always listen to this output, e.g. "Built-in"; empty follows the app
 DEVICE = "ASUS ROG STRIX Z390-F"
 
