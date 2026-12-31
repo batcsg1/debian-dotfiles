@@ -2,6 +2,7 @@
 
 Hyprland desktop on Debian, themed after `hypr/wallpapers/two-kereru.jpg`:
 two kererū (New Zealand wood pigeons) perched in the firs, under a pale sky.
+The lock screen uses `hypr/wallpapers/kereru-on-douglas-fir.jpeg`.
 
 ## Palette
 
