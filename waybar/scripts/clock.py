@@ -12,7 +12,7 @@ import time
 
 STATE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "waybar-clock-format")
 
-SEP = "<span color='#5a6c61'> | </span>"
+SEP = "<span color='#95a3a6'> | </span>"
 
 
 def hour_format():

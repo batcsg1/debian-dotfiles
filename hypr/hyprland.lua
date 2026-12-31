@@ -299,6 +299,15 @@ hl.layer_rule({
 	order = 1,
 })
 
+-- frosts the wallpaper behind Waybar's translucent grey tabs; ignore_alpha leaves
+-- the empty gaps between the tabs clear
+hl.layer_rule({
+	name = "blur-waybar",
+	match = { namespace = "^waybar$" },
+	blur = true,
+	ignore_alpha = 0.5,
+})
+
 hl.window_rule({
 	match = { class = ".*" },
 	min_size = { 300, 200 },

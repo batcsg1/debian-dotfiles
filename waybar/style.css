@@ -1,9 +1,13 @@
 /* ROG Mech — solid tabs hanging from the top edge, plumage green accents (Kererū palette) */
 @import "colors.css";
 
-/* tab fill: a very dark fir (surface0) rather than black, still dark enough to
-   read text over the bar texture */
-@define-color tab alpha(@surface0, 0.92);
+/* tab fill: a cloudy grey like the Windows 11 taskbar, translucent so the wallpaper
+   shows through (Hyprland blurs it, see the blur-waybar layer rule) */
+@define-color cloud #343a3f;
+@define-color tab alpha(@cloud, 0.84);
+
+/* dimmed text: lighter than @overlay, which is too dark to read on the grey */
+@define-color dim #95a3a6;
 
 * {
     font-family: "Iosevka Nerd Font", monospace;
@@ -19,7 +23,7 @@ window#waybar {
 }
 
 tooltip {
-    background: @base;
+    background: @cloud;
     border: 1px solid @accent_mid;
     border-radius: 0;
 }
@@ -71,7 +75,7 @@ tooltip label {
 #network,
 #cpu,
 #battery {
-    color: @subtext;
+    color: @text;
     background: none;
     border: none;
     border-radius: 0;
@@ -204,7 +208,7 @@ tooltip label {
 #bluetooth.off,
 #bluetooth.disabled,
 #network.disconnected {
-    color: @overlay;
+    color: @dim;
 }
 
 /* ── workspaces ────────────────────────────────────────────────── */
@@ -221,7 +225,7 @@ tooltip label {
 }
 
 #workspaces button.empty {
-    color: @overlay;
+    color: @dim;
 }
 
 #workspaces button.active {
@@ -236,7 +240,7 @@ tooltip label {
 
 #workspaces button:hover {
     color: @accent_hi;
-    background-color: alpha(@accent_bg, 0.6);
+    background-color: alpha(@chrome, 0.1);
 }
 
 /* notification bell: plumage green with a count when there's something unread, dimmed
@@ -247,7 +251,7 @@ tooltip label {
 }
 
 #custom-notifications.dnd {
-    color: @overlay;
+    color: @dim;
 }
 
 /* now playing: plumage green line while playing, dimmed when paused */
@@ -256,6 +260,6 @@ tooltip label {
 }
 
 #mpris.paused {
-    color: @overlay;
+    color: @dim;
     box-shadow: none;
 }

@@ -1,5 +1,5 @@
 // ROG Mech — icon tints use the palette in colors.css:
-//   accent #8cb88f   steel #9aabad   overlay #5a6c61   volt #b6d4e6
+//   accent #8cb88f   steel #9aabad   dim #95a3a6   volt #b6d4e6
 {
     "layer": "top",
     "position": "top",
@@ -43,7 +43,7 @@
     },
 
     "custom/distro": {
-        "format": "<span color='#5a6c61'>| </span> XIII",
+        "format": "<span color='#95a3a6'>| </span> XIII",
         "tooltip": false
     },
 
@@ -103,7 +103,7 @@
     },
 
     "temperature": {
-        "format": "<span color='#5a6c61'>| </span>{temperatureC}°C",
+        "format": "<span color='#95a3a6'>| </span>{temperatureC}°C",
         "format-critical": "| {temperatureC}°C",
         "warning-threshold": 50,
         "critical-threshold": 80,
@@ -173,7 +173,7 @@
     // when nothing is. Click: play/pause, right-click: next, middle: previous
     "mpris": {
         "format": "<span color='#8cb88f'>󰝚</span> {dynamic}",
-        "format-paused": "<span color='#5a6c61'>󰏤</span> {dynamic}",
+        "format-paused": "<span color='#95a3a6'>󰏤</span> {dynamic}",
         "dynamic-order": ["title", "artist"],
         "dynamic-len": 40,
         "dynamic-separator": " — ",
