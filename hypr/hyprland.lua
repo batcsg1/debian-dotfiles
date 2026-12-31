@@ -21,8 +21,9 @@ local colors = {
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- Left -> centre -> right
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "0x0", scale = 1 })
-hl.monitor({ output = "DP-1", mode = "1920x1080@144", position = "1920x0", scale = 1 })
-hl.monitor({ output = "DP-2", mode = "1920x1080@60", position = "3840x0", scale = 1 })
+-- the AOC on DP-1 only offers 60 Hz at 1080p, and the NVIDIA driver rejects a custom 75 Hz mode
+hl.monitor({ output = "DP-1", mode = "1920x1080@60", position = "1920x0", scale = 1 })
+hl.monitor({ output = "DP-2", mode = "1920x1080@144", position = "3840x0", scale = 1 })
 
 ---------------------
 ---- MY PROGRAMS ----
