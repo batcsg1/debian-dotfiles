@@ -67,7 +67,7 @@ class Lights:
         self.sock = socket.create_connection(ADDRESS, timeout=5)
         self.send(0, 50, b"rgb-beat\0")
         for self.device in range(struct.unpack("<I", self.ask(0, 0))[0]):
-            name, self.leds = self.describe(self.ask(self.device, 1, struct.pack("<I", 0)))
+            name, self.leds, self.mode = self.describe(self.ask(self.device, 1, struct.pack("<I", 0)))
             if name.startswith(DEVICE):
                 return
         raise RuntimeError(f"OpenRGB has no device called {DEVICE}")
@@ -94,7 +94,7 @@ class Lights:
 
     @staticmethod
     def describe(data):
-        """Name and LED count from a (protocol 0) controller description."""
+        """Name, LED count and Direct mode from a (protocol 0) controller description."""
         at = 8  # past the size and device type
 
         def number(fmt):
@@ -112,20 +112,29 @@ class Lights:
         name = [text() for _ in range(5)][0]
         modes = number("H")
         at += 4  # active mode
-        for _ in range(modes):
-            text()
+        direct = None
+        for index in range(modes):
+            start = at
+            title = text()
             at += 9 * 4
             colours = number("H")
             at += colours * 4
+            if title == "Direct":
+                direct = struct.pack("<i", index) + data[start:at]
         for _ in range(number("H")):  # zones
             text()
             at += 4 * 4
             matrix = number("H")
             at += matrix
-        return name, number("H")
+        return name, number("H"), direct
 
     def direct(self):
-        self.send(self.device, 1100)
+        """Switch the board to Direct mode, the only one that shows live colours."""
+        if self.mode is None:
+            raise RuntimeError(f"{DEVICE} has no Direct mode")
+        # message 1100 ("custom mode") isn't enough: it only changes the mode inside
+        # OpenRGB, and the board carries on showing its static colour
+        self.send(self.device, 1101, struct.pack("<I", len(self.mode) + 4) + self.mode)
 
     def show(self, colour):
         colours = struct.pack("<H", self.leds) + bytes((*colour, 0)) * self.leds
